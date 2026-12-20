@@ -23,7 +23,6 @@ The first packaging net is being built from Chapter 2, Example 1 of the Structur
 - Locking tab is present.
 - Cut, fold, and bleed systems are separated visually.
 - Marking key, name, and `#1` are present in the current proof.
-- Local RAG reference packet has been saved in the Design Production Studio sandbox-review area.
 
 ## Next checkpoint
 
@@ -39,4 +38,3 @@ The first packaging net is being built from Chapter 2, Example 1 of the Structur
 
 - Created the advertising-design tracking folder.
 - Added the First Net Start (#1) web tracking record.
-- Continued Illustrator-first production with local RAG support.
