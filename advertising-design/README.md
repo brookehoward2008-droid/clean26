@@ -13,4 +13,3 @@ This folder is the web-visible index for ongoing advertising and visual-design w
 - Local RAG notes are used as the study and production reference.
 - Private course documents, local drive paths, and unapproved source files stay local.
 - Only approved web-safe previews or documentation should be added here.
-

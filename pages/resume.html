@@ -1,970 +1,1249 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="author" content="Brooke" />
-  <title>Resume | Brooke C. Howard</title>
-  <meta name="description" content="Brooke C. Howard graphic design resume with animated teal and hot-pink Matrix rain." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@400;700&family=Fraunces:ital,wght@0,400;0,700;1,600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --teal: #267b72;
-      --teal-light: #c5e5e1;
-      --cream: #f5efdf;
-      --ink: #14110e;
-      --coral: #ff6b5a;
-      --hotpink: #ff2daa;
-      --sun: #ffd35c;
-      --card-bg: rgba(20, 17, 14, 0.72);
-      --card-line: rgba(245, 239, 223, 0.35);
-      --resume-scale: 1;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Brooke" />
+    <title>Resume | Brooke C. Howard</title>
+    <meta
+      name="description"
+      content="Brooke C. Howard graphic design resume with animated teal and hot-pink Matrix rain."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@400;700&family=Fraunces:ital,wght@0,400;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --teal: #267b72;
+        --teal-light: #c5e5e1;
+        --cream: #f5efdf;
+        --ink: #14110e;
+        --coral: #ff6b5a;
+        --hotpink: #ff2daa;
+        --sun: #ffd35c;
+        --card-bg: rgba(20, 17, 14, 0.72);
+        --card-line: rgba(245, 239, 223, 0.35);
+        --resume-scale: 1;
+      }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    html {
-      min-height: 100%;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
+      html {
+        min-height: 100%;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
 
-    body {
-      min-height: 100vh;
-      color: var(--cream);
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 18px;
-      line-height: 1.6;
-      padding: clamp(1.2rem, 4vw, 2.5rem) clamp(1rem, 3vw, 1.4rem) 4rem;
-      position: relative;
-      overflow-x: hidden;
-      background: #0a0810;
-    }
-
-    #matrix-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      display: block;
-      width: 100vw;
-      height: 100vh;
-      background: #0a0810;
-      pointer-events: none;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 50% 22%, rgba(38, 123, 114, .26) 0%, transparent 44%),
-        radial-gradient(ellipse at 78% 18%, rgba(255, 45, 170, .24) 0%, transparent 36%),
-        radial-gradient(ellipse at 22% 78%, rgba(255, 45, 170, .14) 0%, transparent 42%),
-        radial-gradient(ellipse at 50% 36%, rgba(0, 0, 0, .10) 0%, rgba(0, 0, 0, .76) 100%),
-        linear-gradient(180deg, rgba(10, 8, 16, .18) 0%, rgba(10, 8, 16, .78) 82%, #050406 100%);
-    }
-
-    main {
-      width: min(72rem, 100%);
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    a {
-      color: var(--sun);
-      text-decoration: underline wavy var(--coral);
-      text-underline-offset: 4px;
-      overflow-wrap: anywhere;
-    }
-
-    a:hover,
-    a:focus-visible {
-      background: var(--sun);
-      color: var(--ink);
-      text-decoration-color: var(--ink);
-    }
-
-    .hero {
-      text-align: center;
-      padding: clamp(2.8rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3rem);
-    }
-
-    .hello {
-      display: inline-block;
-      font-family: "Caveat", cursive;
-      font-size: clamp(2rem, 5vw, 2.8rem);
-      color: var(--hotpink);
-      transform: rotate(-3deg);
-      margin-bottom: .35rem;
-      text-shadow: 2px 2px 0 rgba(0, 0, 0, .55), 0 0 18px rgba(255, 45, 170, .34);
-    }
-
-    h1 {
-      font-family: "Archivo Black", Impact, sans-serif;
-      font-size: clamp(3.3rem, 10vw, 8.4rem);
-      color: var(--cream);
-      line-height: .88;
-      letter-spacing: -.035em;
-      text-transform: lowercase;
-      text-shadow: 3px 3px 0 rgba(0, 0, 0, .62), 0 0 40px rgba(0, 0, 0, .55);
-    }
-
-    h1 .middle {
-      font-family: "Fraunces", Georgia, serif;
-      font-style: italic;
-      font-weight: 700;
-      color: var(--hotpink);
-      text-transform: none;
-      letter-spacing: -.04em;
-    }
-
-    .role-line {
-      margin-top: 1.2rem;
-      font-family: "Archivo Black", Impact, sans-serif;
-      color: var(--teal-light);
-      font-size: clamp(.9rem, 2vw, 1.25rem);
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      text-shadow: 1px 1px 6px rgba(0,0,0,.8);
-    }
-
-    .resume-block {
-      margin: 1rem 0 0;
-      padding: clamp(1.5rem, 4vw, 2.2rem);
-      background: rgba(14, 13, 17, .76);
-      border: 1.5px solid var(--coral);
-      box-shadow: 10px 10px 0 var(--sun);
-      backdrop-filter: blur(8px);
-      color: var(--cream);
-      transform: rotate(-.45deg);
-      transition: transform .25s ease, box-shadow .25s ease;
-    }
-
-    .resume-block:hover {
-      transform: translate(-2px, -3px) rotate(-.8deg);
-      box-shadow: 14px 14px 0 var(--sun);
-    }
-
-    .resume-block h2,
-    .card h2,
-    .card h3,
-    .signature .name {
-      font-family: "Caveat", cursive;
-      line-height: 1.1;
-    }
-
-    .resume-block h2 {
-      color: var(--sun);
-      font-size: clamp(2rem, 5vw, 2.7rem);
-      margin-bottom: .75rem;
-    }
-
-    .resume-block p {
-      font-size: clamp(1.04rem, 1.8vw, 1.2rem);
-      color: var(--cream);
-      max-width: 58rem;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-      gap: 1.8rem;
-      margin: 2.5rem 0 0;
-    }
-
-    .card {
-      position: relative;
-      min-width: 0;
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      padding: 1.55rem 1.55rem 1.7rem;
-      border: 1.5px solid var(--card-line);
-      box-shadow: 6px 6px 0 rgba(38, 123, 114, .88);
-      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-      color: var(--cream);
-    }
-
-    .card:hover,
-    .card:focus-within {
-      transform: translate(-2px, -3px) rotate(-.6deg);
-      box-shadow: 10px 10px 0 var(--teal);
-      border-color: var(--teal-light);
-    }
-
-    .card:nth-child(3n+2) {
-      box-shadow: 6px 6px 0 rgba(255, 45, 170, .70);
-      transform: rotate(1deg);
-    }
-
-    .card:nth-child(3n+2):hover,
-    .card:nth-child(3n+2):focus-within {
-      transform: translate(-2px, -3px) rotate(1.45deg);
-      box-shadow: 10px 10px 0 var(--hotpink);
-    }
-
-    .card:nth-child(3n) {
-      box-shadow: 6px 6px 0 rgba(255, 211, 92, .86);
-      transform: rotate(-.8deg);
-    }
-
-    .card:nth-child(3n):hover,
-    .card:nth-child(3n):focus-within {
-      transform: translate(-2px, -3px) rotate(-1.25deg);
-      box-shadow: 10px 10px 0 var(--sun);
-    }
-
-    .card h2,
-    .card h3 {
-      color: var(--sun);
-      font-size: clamp(1.75rem, 4vw, 2.15rem);
-      margin-bottom: .35rem;
-    }
-
-    .card p,
-    .card li {
-      color: var(--cream);
-      font-size: 1rem;
-      line-height: 1.48;
-    }
-
-    .card p + p,
-    .card ul + p { margin-top: .55rem; }
-
-    .card ul {
-      list-style: none;
-      display: grid;
-      gap: .42rem;
-      margin-top: .5rem;
-    }
-
-    .card li::before {
-      content: "✦ ";
-      color: var(--hotpink);
-      font-weight: 700;
-    }
-
-    .big {
-      display: block;
-      font-family: "Archivo Black", Impact, sans-serif;
-      font-size: clamp(2rem, 6vw, 3.4rem);
-      line-height: 1;
-      color: var(--hotpink);
-      margin: .4rem 0 .3rem;
-      text-shadow: 2px 2px 0 rgba(0,0,0,.5), 0 0 18px rgba(255,45,170,.24);
-    }
-
-    .contact-list {
-      list-style: none !important;
-      display: grid;
-      gap: .45rem;
-    }
-
-    .contact-list li::before { content: none; }
-
-    .feature-card {
-      grid-column: 1 / -1;
-      background: rgba(38, 123, 114, .84);
-      border: 1.5px solid var(--teal-light);
-      box-shadow: 10px 10px 0 var(--hotpink);
-      transform: rotate(-.35deg);
-    }
-
-    .feature-card:hover,
-    .feature-card:focus-within {
-      transform: translate(-2px, -3px) rotate(-.75deg);
-      box-shadow: 14px 14px 0 var(--hotpink);
-    }
-
-    .experience-list {
-      display: grid;
-      gap: 1rem;
-      margin-top: .7rem;
-    }
-
-    .job {
-      min-width: 0;
-      padding-top: .95rem;
-      border-top: 1px solid rgba(245,239,223,.26);
-    }
-
-    .job:first-child {
-      padding-top: 0;
-      border-top: 0;
-    }
-
-    .job-title {
-      display: block;
-      font-family: "Archivo Black", Impact, sans-serif;
-      color: var(--sun);
-      font-size: clamp(.95rem, 2vw, 1.1rem);
-      line-height: 1.2;
-      text-transform: uppercase;
-      letter-spacing: .035em;
-    }
-
-    .job-place {
-      display: block;
-      color: var(--teal-light);
-      font-weight: 700;
-      margin: .15rem 0 .3rem;
-    }
-
-    .repo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-      gap: .95rem;
-      margin-top: .85rem;
-    }
-
-
-
-    .resume-project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    @keyframes resumeProjectFloat {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(-.35deg); }
-    }
-
-    .resume-project {
-      display: block;
-      min-width: 0;
-      color: inherit;
-      text-decoration: none;
-      background: rgba(14, 13, 17, .58);
-      border: 1.5px solid rgba(245, 239, 223, .35);
-      overflow: hidden;
-      animation: resumeProjectFloat 7s ease-in-out infinite;
-      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
-      will-change: transform;
-    }
-
-    .resume-project:nth-child(2n) { animation-delay: -2.1s; }
-    .resume-project:nth-child(3n) { animation-delay: -4.2s; }
-
-    .resume-project:hover,
-    .resume-project:focus-visible {
-      color: inherit;
-      background: rgba(14, 13, 17, .78);
-      border-color: var(--sun);
-      transform: translateY(-10px) rotate(-.7deg) scale(1.015);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, .34);
-      animation-play-state: paused;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .resume-project { animation: none; transition: border-color .2s ease, box-shadow .2s ease; }
-    }
-
-    .resume-project img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      filter: grayscale(.78) contrast(1.05);
-    }
-
-    .resume-project strong,
-    .resume-project span {
-      display: block;
-      padding-inline: .9rem;
-    }
-
-    .resume-project strong {
-      color: var(--sun);
-      font-family: "Caveat", cursive;
-      font-size: 1.6rem;
-      line-height: 1.1;
-      margin-top: .7rem;
-    }
-
-    .resume-project span {
-      color: var(--cream);
-      font-size: .9rem;
-      padding-top: .25rem;
-      padding-bottom: .85rem;
-    }
-
-    .repo-item {
-      display: block;
-      color: inherit;
-      text-decoration: none;
-      min-width: 0;
-      padding: .85rem .9rem;
-      background: rgba(14, 13, 17, .54);
-      border: 1px solid rgba(245, 239, 223, .24);
-      box-shadow: 4px 4px 0 rgba(0,0,0,.38);
-    }
-
-    .repo-item strong {
-      display: block;
-      font-family: "Archivo Black", Impact, sans-serif;
-      color: var(--sun);
-      font-size: .82rem;
-      line-height: 1.2;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-    }
-
-    .repo-item span {
-      display: block;
-      margin-top: .25rem;
-      color: var(--cream);
-      font-size: .92rem;
-      line-height: 1.35;
-    }
-
-    .signature {
-      text-align: center;
-      margin-top: 3.5rem;
-      padding: 1.5rem;
-    }
-
-    .signature .name {
-      display: inline-block;
-      color: var(--sun);
-      font-size: clamp(2.5rem, 7vw, 3.4rem);
-      transform: rotate(-3deg);
-      border-bottom: 3px solid var(--hotpink);
-      padding: 0 .6rem .2rem;
-      text-shadow: 2px 2px 0 rgba(0,0,0,.55);
-    }
-
-    .signature small {
-      display: block;
-      margin-top: .85rem;
-      color: rgba(245,239,223,.85);
-      font-size: .92rem;
-      font-style: italic;
-    }
-
-    .colophon {
-      margin: 2rem auto 0;
-      max-width: 58rem;
-      padding: 1.35rem 1.5rem;
-      background: rgba(14, 13, 17, .58);
-      border: 1px solid rgba(245, 239, 223, .25);
-      text-align: center;
-      backdrop-filter: blur(6px);
-    }
-
-    .colophon p {
-      color: rgba(245,239,223,.86);
-      font-size: .88rem;
-      font-style: italic;
-      line-height: 1.55;
-      margin: .2rem 0;
-    }
-
-    .colophon .stack {
-      font-family: "Archivo Black", Impact, sans-serif;
-      font-style: normal;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      font-size: .75rem;
-      color: var(--sun);
-    }
-
-    /* Purpose: Maximize usable desktop space while keeping the graphic resume readable. */
-    @media (min-width: 900px) {
       body {
-        padding: 1.25rem 1.5rem 4rem;
-        font-size: 16px;
-        line-height: 1.48;
+        min-height: 100vh;
+        color: var(--cream);
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 18px;
+        line-height: 1.6;
+        padding: clamp(1.2rem, 4vw, 2.5rem) clamp(1rem, 3vw, 1.4rem) 4rem;
+        position: relative;
+        overflow-x: hidden;
+        background: #0a0810;
+      }
+
+      #matrix-bg {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        background: #0a0810;
+        pointer-events: none;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            ellipse at 50% 22%,
+            rgba(38, 123, 114, 0.26) 0%,
+            transparent 44%
+          ),
+          radial-gradient(
+            ellipse at 78% 18%,
+            rgba(255, 45, 170, 0.24) 0%,
+            transparent 36%
+          ),
+          radial-gradient(
+            ellipse at 22% 78%,
+            rgba(255, 45, 170, 0.14) 0%,
+            transparent 42%
+          ),
+          radial-gradient(
+            ellipse at 50% 36%,
+            rgba(0, 0, 0, 0.1) 0%,
+            rgba(0, 0, 0, 0.76) 100%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(10, 8, 16, 0.18) 0%,
+            rgba(10, 8, 16, 0.78) 82%,
+            #050406 100%
+          );
       }
 
       main {
-        width: min(82rem, calc((100vw - 3rem) / var(--resume-scale)));
-        zoom: var(--resume-scale);
+        width: min(72rem, 100%);
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
       }
 
-      @supports not (zoom: 1) {
-        main {
-          transform: scale(var(--resume-scale));
-          transform-origin: top center;
-        }
+      a {
+        color: var(--sun);
+        text-decoration: underline wavy var(--coral);
+        text-underline-offset: 4px;
+        overflow-wrap: anywhere;
+      }
+
+      a:hover,
+      a:focus-visible {
+        background: var(--sun);
+        color: var(--ink);
+        text-decoration-color: var(--ink);
       }
 
       .hero {
-        padding: .65rem 0 .9rem;
+        text-align: center;
+        padding: clamp(2.8rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3rem);
+      }
+
+      .hello {
+        display: inline-block;
+        font-family: "Caveat", cursive;
+        font-size: clamp(2rem, 5vw, 2.8rem);
+        color: var(--hotpink);
+        transform: rotate(-3deg);
+        margin-bottom: 0.35rem;
+        text-shadow:
+          2px 2px 0 rgba(0, 0, 0, 0.55),
+          0 0 18px rgba(255, 45, 170, 0.34);
       }
 
       h1 {
-        font-size: clamp(3.6rem, 6.8vw, 6.4rem);
+        font-family: "Archivo Black", Impact, sans-serif;
+        font-size: clamp(3.3rem, 10vw, 8.4rem);
+        color: var(--cream);
+        line-height: 0.88;
+        letter-spacing: -0.035em;
+        text-transform: lowercase;
+        text-shadow:
+          3px 3px 0 rgba(0, 0, 0, 0.62),
+          0 0 40px rgba(0, 0, 0, 0.55);
+      }
+
+      h1 .middle {
+        font-family: "Fraunces", Georgia, serif;
+        font-style: italic;
+        font-weight: 700;
+        color: var(--hotpink);
+        text-transform: none;
+        letter-spacing: -0.04em;
       }
 
       .role-line {
-        margin-top: .55rem;
+        margin-top: 1.2rem;
+        font-family: "Archivo Black", Impact, sans-serif;
+        color: var(--teal-light);
+        font-size: clamp(0.9rem, 2vw, 1.25rem);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.8);
       }
 
       .resume-block {
-        margin-top: .25rem;
-        padding: 1rem 1.35rem;
+        margin: 1rem 0 0;
+        padding: clamp(1.5rem, 4vw, 2.2rem);
+        background: rgba(14, 13, 17, 0.76);
+        border: 1.5px solid var(--coral);
+        box-shadow: 10px 10px 0 var(--sun);
+        backdrop-filter: blur(8px);
+        color: var(--cream);
+        transform: rotate(-0.45deg);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .resume-block:hover {
+        transform: translate(-2px, -3px) rotate(-0.8deg);
+        box-shadow: 14px 14px 0 var(--sun);
+      }
+
+      .resume-block h2,
+      .card h2,
+      .card h3,
+      .signature .name {
+        font-family: "Caveat", cursive;
+        line-height: 1.1;
       }
 
       .resume-block h2 {
-        font-size: 2.1rem;
-        margin-bottom: .3rem;
+        color: var(--sun);
+        font-size: clamp(2rem, 5vw, 2.7rem);
+        margin-bottom: 0.75rem;
       }
 
       .resume-block p {
-        max-width: none;
-        font-size: .96rem;
-        line-height: 1.38;
+        font-size: clamp(1.04rem, 1.8vw, 1.2rem);
+        color: var(--cream);
+        max-width: 58rem;
       }
 
       .cards {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: .8rem;
-        margin-top: 1rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        gap: 1.8rem;
+        margin: 2.5rem 0 0;
       }
 
       .card {
-        padding: .8rem .9rem .95rem;
+        position: relative;
+        min-width: 0;
+        background: var(--card-bg);
+        backdrop-filter: blur(10px);
+        padding: 1.55rem 1.55rem 1.7rem;
+        border: 1.5px solid var(--card-line);
+        box-shadow: 6px 6px 0 rgba(38, 123, 114, 0.88);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          border-color 0.25s ease;
+        color: var(--cream);
+      }
+
+      .card:hover,
+      .card:focus-within {
+        transform: translate(-2px, -3px) rotate(-0.6deg);
+        box-shadow: 10px 10px 0 var(--teal);
+        border-color: var(--teal-light);
+      }
+
+      .card:nth-child(3n + 2) {
+        box-shadow: 6px 6px 0 rgba(255, 45, 170, 0.7);
+        transform: rotate(1deg);
+      }
+
+      .card:nth-child(3n + 2):hover,
+      .card:nth-child(3n + 2):focus-within {
+        transform: translate(-2px, -3px) rotate(1.45deg);
+        box-shadow: 10px 10px 0 var(--hotpink);
+      }
+
+      .card:nth-child(3n) {
+        box-shadow: 6px 6px 0 rgba(255, 211, 92, 0.86);
+        transform: rotate(-0.8deg);
+      }
+
+      .card:nth-child(3n):hover,
+      .card:nth-child(3n):focus-within {
+        transform: translate(-2px, -3px) rotate(-1.25deg);
+        box-shadow: 10px 10px 0 var(--sun);
       }
 
       .card h2,
       .card h3 {
-        font-size: 1.58rem;
-        margin-bottom: .2rem;
+        color: var(--sun);
+        font-size: clamp(1.75rem, 4vw, 2.15rem);
+        margin-bottom: 0.35rem;
       }
 
       .card p,
       .card li {
-        font-size: .84rem;
-        line-height: 1.32;
+        color: var(--cream);
+        font-size: 1rem;
+        line-height: 1.48;
+      }
+
+      .card p + p,
+      .card ul + p {
+        margin-top: 0.55rem;
       }
 
       .card ul {
-        gap: .18rem;
-        margin-top: .28rem;
+        list-style: none;
+        display: grid;
+        gap: 0.42rem;
+        margin-top: 0.5rem;
+      }
+
+      .card li::before {
+        content: "✦ ";
+        color: var(--hotpink);
+        font-weight: 700;
       }
 
       .big {
-        font-size: 2.25rem;
-        margin: .1rem 0 .08rem;
+        display: block;
+        font-family: "Archivo Black", Impact, sans-serif;
+        font-size: clamp(2rem, 6vw, 3.4rem);
+        line-height: 1;
+        color: var(--hotpink);
+        margin: 0.4rem 0 0.3rem;
+        text-shadow:
+          2px 2px 0 rgba(0, 0, 0, 0.5),
+          0 0 18px rgba(255, 45, 170, 0.24);
       }
 
-      .cards > .card:nth-child(1),
-      .cards > .card:nth-child(2),
-      .cards > .card:nth-child(3) {
-        grid-column: span 4;
+      .contact-list {
+        list-style: none !important;
+        display: grid;
+        gap: 0.45rem;
+      }
+
+      .contact-list li::before {
+        content: none;
       }
 
       .feature-card {
         grid-column: 1 / -1;
+        background: rgba(38, 123, 114, 0.84);
+        border: 1.5px solid var(--teal-light);
+        box-shadow: 10px 10px 0 var(--hotpink);
+        transform: rotate(-0.35deg);
+      }
+
+      .feature-card:hover,
+      .feature-card:focus-within {
+        transform: translate(-2px, -3px) rotate(-0.75deg);
+        box-shadow: 14px 14px 0 var(--hotpink);
       }
 
       .experience-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: .55rem 1rem;
-        margin-top: .45rem;
+        display: grid;
+        gap: 1rem;
+        margin-top: 0.7rem;
       }
 
       .job {
-        padding-top: .45rem;
+        min-width: 0;
+        padding-top: 0.95rem;
+        border-top: 1px solid rgba(245, 239, 223, 0.26);
+      }
+
+      .job:first-child {
+        padding-top: 0;
+        border-top: 0;
       }
 
       .job-title {
-        font-size: .82rem;
+        display: block;
+        font-family: "Archivo Black", Impact, sans-serif;
+        color: var(--sun);
+        font-size: clamp(0.95rem, 2vw, 1.1rem);
+        line-height: 1.2;
+        text-transform: uppercase;
+        letter-spacing: 0.035em;
       }
 
       .job-place {
-        margin: .05rem 0 .15rem;
-      }
-
-      .cards > .card:nth-child(5),
-      .cards > .card:nth-child(6),
-      .cards > .card:nth-child(7) {
-        grid-column: span 4;
+        display: block;
+        color: var(--teal-light);
+        font-weight: 700;
+        margin: 0.15rem 0 0.3rem;
       }
 
       .repo-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: .5rem;
-        margin-top: .5rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: 0.95rem;
+        margin-top: 0.85rem;
+      }
+
+      .resume-project-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      @keyframes resumeProjectFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-6px) rotate(-0.35deg);
+        }
+      }
+
+      .resume-project {
+        display: block;
+        min-width: 0;
+        color: inherit;
+        text-decoration: none;
+        background: rgba(14, 13, 17, 0.58);
+        border: 1.5px solid rgba(245, 239, 223, 0.35);
+        overflow: hidden;
+        animation: resumeProjectFloat 7s ease-in-out infinite;
+        transition:
+          transform 0.25s ease,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+        will-change: transform;
+      }
+
+      .resume-project:nth-child(2n) {
+        animation-delay: -2.1s;
+      }
+      .resume-project:nth-child(3n) {
+        animation-delay: -4.2s;
+      }
+
+      .resume-project:hover,
+      .resume-project:focus-visible {
+        color: inherit;
+        background: rgba(14, 13, 17, 0.78);
+        border-color: var(--sun);
+        transform: translateY(-10px) rotate(-0.7deg) scale(1.015);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
+        animation-play-state: paused;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .resume-project {
+          animation: none;
+          transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+        }
+      }
+
+      .resume-project img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        filter: grayscale(0.78) contrast(1.05);
+      }
+
+      .resume-project strong,
+      .resume-project span {
+        display: block;
+        padding-inline: 0.9rem;
+      }
+
+      .resume-project strong {
+        color: var(--sun);
+        font-family: "Caveat", cursive;
+        font-size: 1.6rem;
+        line-height: 1.1;
+        margin-top: 0.7rem;
+      }
+
+      .resume-project span {
+        color: var(--cream);
+        font-size: 0.9rem;
+        padding-top: 0.25rem;
+        padding-bottom: 0.85rem;
       }
 
       .repo-item {
-      display: block;
-      color: inherit;
-      text-decoration: none;
-        padding: .5rem .55rem;
+        display: block;
+        color: inherit;
+        text-decoration: none;
+        min-width: 0;
+        padding: 0.85rem 0.9rem;
+        background: rgba(14, 13, 17, 0.54);
+        border: 1px solid rgba(245, 239, 223, 0.24);
+        box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.38);
       }
 
       .repo-item strong {
-        font-size: .66rem;
+        display: block;
+        font-family: "Archivo Black", Impact, sans-serif;
+        color: var(--sun);
+        font-size: 0.82rem;
+        line-height: 1.2;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
       }
 
       .repo-item span {
-        font-size: .74rem;
-        line-height: 1.18;
+        display: block;
+        margin-top: 0.25rem;
+        color: var(--cream);
+        font-size: 0.92rem;
+        line-height: 1.35;
       }
 
       .signature {
-        margin-top: .9rem;
-        padding: .4rem;
+        text-align: center;
+        margin-top: 3.5rem;
+        padding: 1.5rem;
       }
 
       .signature .name {
-        font-size: 2.15rem;
+        display: inline-block;
+        color: var(--sun);
+        font-size: clamp(2.5rem, 7vw, 3.4rem);
+        transform: rotate(-3deg);
+        border-bottom: 3px solid var(--hotpink);
+        padding: 0 0.6rem 0.2rem;
+        text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.55);
       }
 
       .signature small {
-        margin-top: .4rem;
-        font-size: .76rem;
+        display: block;
+        margin-top: 0.85rem;
+        color: rgba(245, 239, 223, 0.85);
+        font-size: 0.92rem;
+        font-style: italic;
       }
 
       .colophon {
-        margin-top: .55rem;
-        padding: .55rem .85rem;
+        margin: 2rem auto 0;
+        max-width: 58rem;
+        padding: 1.35rem 1.5rem;
+        background: rgba(14, 13, 17, 0.58);
+        border: 1px solid rgba(245, 239, 223, 0.25);
+        text-align: center;
+        backdrop-filter: blur(6px);
       }
 
       .colophon p {
-        font-size: .66rem;
-        line-height: 1.25;
-      }
-    }
-
-    @media (min-width: 1250px) {
-      :root {
-        --resume-scale: 1.08;
+        color: rgba(245, 239, 223, 0.86);
+        font-size: 0.88rem;
+        font-style: italic;
+        line-height: 1.55;
+        margin: 0.2rem 0;
       }
 
-      .cards > .card:nth-child(1) {
-        grid-column: span 3;
+      .colophon .stack {
+        font-family: "Archivo Black", Impact, sans-serif;
+        font-style: normal;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        color: var(--sun);
       }
 
-      .cards > .card:nth-child(2) {
-        grid-column: span 5;
-      }
+      /* Purpose: Maximize usable desktop space while keeping the graphic resume readable. */
+      @media (min-width: 900px) {
+        body {
+          padding: 1.25rem 1.5rem 4rem;
+          font-size: 16px;
+          line-height: 1.48;
+        }
 
-      .cards > .card:nth-child(3) {
-        grid-column: span 4;
-      }
+        main {
+          width: min(82rem, calc((100vw - 3rem) / var(--resume-scale)));
+          zoom: var(--resume-scale);
+        }
 
-      .cards > .card:nth-child(5),
-      .cards > .card:nth-child(6),
-      .cards > .card:nth-child(7) {
-        grid-column: span 4;
-      }
-    }
-
-    @media (min-width: 1600px) and (min-height: 800px) {
-      :root {
-        --resume-scale: 1.22;
-      }
-
-      body {
-        padding-top: .85rem;
-        padding-bottom: 7rem;
-      }
-    }
-
-    @media (min-width: 1900px) and (min-height: 900px) {
-      :root {
-        --resume-scale: 1.35;
-      }
-
-      body {
-        padding-top: .75rem;
-        padding-bottom: 10rem;
-      }
-    }
-
-    @media (min-width: 2200px) and (min-height: 1000px) {
-      :root {
-        --resume-scale: 1.45;
-      }
-
-      body {
-        padding-bottom: 12rem;
-      }
-    }
-
-    @media (max-width: 700px) {
-      body { padding-top: 1.4rem; }
-      .resume-block,
-      .feature-card,
-      .card:nth-child(3n+2),
-      .card:nth-child(3n) { transform: none; }
-      .resume-block:hover,
-      .feature-card:hover,
-      .card:hover { transform: translate(-1px, -2px); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #matrix-bg { display: none; }
-      body { background: #0a0810; }
-      .card,
-      .resume-block,
-      .feature-card { transition: none; }
-    }
-
-    @media print {
-      @page { size: letter; margin: .45in; }
-      body { background: white; color: black; padding: 0; }
-      #matrix-bg,
-      body::after { display: none; }
-      main { width: auto; max-width: none; }
-      .hero { padding: 0 0 1rem; }
-      .resume-block,
-      .card,
-      .feature-card,
-      .repo-item,
-      .colophon {
-        background: white;
-        color: black;
-        border-color: #999;
-        box-shadow: none;
-        transform: none;
-        backdrop-filter: none;
-      }
-      h1,
-      .hello,
-      .role-line,
-      .resume-block h2,
-      .card h2,
-      .card h3,
-      .job-title,
-      .job-place,
-      .repo-item strong,
-      .signature .name,
-      .colophon .stack,
-      p,
-      li,
-      a,
-      span { color: black !important; text-shadow: none !important; }
-      a { text-decoration: underline; }
-      .cards { gap: .75rem; }
-    }
-  </style>
-  <link href="../styles/typography.css" rel="stylesheet">
-
-</head>
-<body>
-    <div id="nav-placeholder"></div>
-
-  <canvas id="matrix-bg" aria-hidden="true"></canvas>
-
-  <main>
-    <section class="hero" aria-label="Resume introduction">
-      <p class="hello">hi, I'm</p>
-      <h1>brooke <span class="middle">c.</span> howard</h1>
-      <p class="role-line">Graphic Designer · Web Designer · Technical Communicator</p>
-    </section>
-
-    <section class="resume-block" aria-label="Professional profile">
-      <h2>Professional Profile</h2>
-      <p>Technical writer, graphic designer, and web design student with experience creating clear documentation, visual communication systems, digital content, and customer-focused solutions. Skilled in transforming complex information into organized, accessible, and engaging content for print and digital environments.</p>
-    </section>
-
-    <section class="cards" aria-label="Resume details">
-      <article class="card">
-        <h2>Contact</h2>
-        <ul class="contact-list">
-          <li>Everett, WA</li>
-          <li><a href="mailto:brookehoward2008@gmail.com">brookehoward2008@gmail.com</a></li>
-          <li>GitHub: <a href="https://github.com/brookehoward2008-droid">@brookehoward2008</a></li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h3>Design Focus</h3>
-        <span class="big">type</span>
-        <p>Typography, publication layout, visual hierarchy, image sequencing, branding, and web page systems.</p>
-      </article>
-
-      <article class="card">
-        <h3>Tools</h3>
-        <ul>
-          <li>Adobe Photoshop</li>
-          <li>Adobe Illustrator</li>
-          <li>Adobe InDesign</li>
-          <li>CorelDRAW</li>
-          <li>Figma</li>
-          <li>Affinity</li>
-          <li>HTML Canvas</li>
-          <li>GitHub + VS Code</li>
-        </ul>
-      </article>
-
-      <article class="card feature-card">
-        <h2>Relevant Technical &amp; Design Experience</h2>
-        <div class="experience-list">
-          <div class="job">
-            <span class="job-title">Founder / Graphic Designer</span>
-            <span class="job-place">BaBBled LLC</span>
-            <p>Develops brand identity, publication layouts, digital content, and visual systems for an independent creative practice.</p>
-          </div>
-          <div class="job">
-            <span class="job-title">Game Tester &amp; Quality Assurance Contributor</span>
-            <span class="job-place">Microsoft / Xbox 360</span>
-            <p>Documented software issues, communicated findings with development teams, and maintained detailed testing records.</p>
-          </div>
-          <div class="job">
-            <span class="job-title">Production Graphic Designer &amp; Customer Service Representative</span>
-            <span class="job-place">Morris Magnets</span>
-            <p>Created production-ready artwork, customer proofs, and specification samples while supporting manufacturing workflows and customer communication.</p>
-          </div>
-          <div class="job">
-            <span class="job-title">Office Manager &amp; Marketing Support</span>
-            <span class="job-place">Senior Resource Group</span>
-            <p>Designed newsletters, promotional materials, and business communications while managing administrative projects.</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <h3>Design Skills</h3>
-        <ul>
-          <li>Typography</li>
-          <li>Layout &amp; composition</li>
-          <li>Publication design</li>
-          <li>Brand identity systems</li>
-          <li>Print production</li>
-          <li>Information design</li>
-          <li>Photography</li>
-          <li>Responsive web design</li>
-          <li>HTML &amp; CSS</li>
-          <li>Content development</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h3>Education</h3>
-        <p><strong>Everett Community College</strong></p>
-        <p>Associate of Technical Arts, Graphic &amp; Web Design / GPA: 4.0</p>
-        <p><strong>Capitan High School</strong></p>
-        <p>High School Diploma</p>
-      </article>
-
-      <article class="card">
-        <h3>Professional Development</h3>
-        <p>Coursiv Artificial Intelligence, Prompt Engineering, and Digital Content Creation coursework.</p>
-        <p>President's Club, Everett Community College.</p>
-      </article>
-
-      <article class="card feature-card">
-        <h2>Selected work</h2>
-        <p>Live project views from the clean26 portfolio, with the same image-led presentation used on the home page.</p>
-        <div class="resume-project-grid">
-          <a class="resume-project" href="https://brookehoward2008-droid.github.io/Spaceman-Magazine_Graph-130/final/index.html"><img src="https://brookehoward2008-droid.github.io/Spaceman-Magazine_Graph-130/images/optimized/21.jpg" alt="Spaceman Magazine project"><strong>Spaceman Magazine</strong><span>Editorial publication design</span></a>
-          <a class="resume-project" href="https://brookehoward2008-droid.github.io/theory-of-sigh/"><img src="https://brookehoward2008-droid.github.io/theory-of-sigh/images/labeled/a58-social-constraint-see-plus-np3s9byoqac-unsplash.jpg" alt="Theory of Sight project"><strong>Theory of Sight</strong><span>Image-led visual essay</span></a>
-          <a class="resume-project" href="journal-week-3-bh/"><img src="journal-week-3-bh/assets/week3-card.jpg" alt="Week 3 journal project"><strong>Week 3 Journal</strong><span>Sequencing and visual psychology</span></a>
-          <a class="resume-project" href="journal-week-4-bh/"><img src="journal-week-4-bh/assets/week4-card.jpg" alt="Week 4 journal project"><strong>Week 4 Journal</strong><span>Photography and editorial rhythm</span></a>
-          <a class="resume-project" href="journal-week-5-bh/"><img src="journal-week-5-bh/assets/surreal-seville-loop.gif" alt="Week 5 journal project"><strong>Week 5 Journal</strong><span>Motion, place, and composition</span></a>
-          <a class="resume-project" href="journal-week-6-bh/"><img src="../assets/previews/stone-layer.webp" alt="Week 6 journal project"><strong>Week 6 Journal</strong><span>Landscape and material study</span></a>
-          <a class="resume-project" href="history-refactor.html"><img src="../images/history-hero-bg.jpg" alt="History project"><strong>Art-history magazine</strong><span>Research and information hierarchy</span></a>
-          <a class="resume-project" href="../index.html#work"><img src="../images/resume-card.jpg" alt="Resume typography project"><strong>Resume / Typography</strong><span>Personal portfolio system</span></a>
-        </div>
-      </article>
-
-      <article class="card feature-card">
-        <h2>Creative Project Relevance</h2>
-        <div class="repo-grid">
-          <div class="repo-item"><strong>School portfolio hub</strong><span>GitHub Pages structure, navigation, project organization, and page-level presentation.</span></div>
-          <div class="repo-item"><strong>Editorial web issue</strong><span>Image sequencing, visual psychology, typography, and publication-style layout for the web.</span></div>
-          <div class="repo-item"><strong>Art-history magazine concept</strong><span>Research, curation, visual hierarchy, article structure, and web delivery.</span></div>
-          <div class="repo-item"><strong>Personal portfolio system</strong><span>Creative identity, project presentation, professional voice, and visual organization.</span></div>
-          <div class="repo-item"><strong>Graphics and product presentation</strong><span>Digital graphics, product display thinking, image treatment, and creative commerce assets.</span></div>
-          <div class="repo-item"><strong>Material design concept</strong><span>Object, texture, craft, and ceramic-inspired visual systems translated into a digital format.</span></div>
-          <div class="repo-item"><strong>Fluid Dimensions</strong><span>Responsive layout, viewport sizing, EM/REM units, percentages, and fluid web production.</span></div>
-          <div class="repo-item"><strong>Workflow and front-end studies</strong><span>CSS research, structured project thinking, AI-assisted workflow systems, and pattern awareness.</span></div>
-        </div>
-      </article>
-    </section>
-
-    <p class="signature">
-      <span class="name">Brooke</span>
-      <small>BaBBled LLC · Ink that Speaks · Resume page by Brooke C. Howard</small>
-    </p>
-
-    <footer class="colophon">
-      <p class="stack">Built with HTML · CSS · JavaScript</p>
-      <p>Animated HTML Canvas Matrix background, graphic resume content, and project descriptions.</p>
-    </footer>
-  </main>
-
-  <script>
-    (function () {
-      const canvas = document.getElementById('matrix-bg');
-      const ctx = canvas.getContext('2d');
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const PALETTE = ['#267b72', '#ff2daa', '#3aa094', '#c5e5e1', '#ff2daa', '#ffd35c', '#ff6b5a', '#f5efdf', '#ff2daa'];
-      const TOKENS = ['0','1','B','R','O','O','K','E','BB','CSS','HTML','TYPE','PRINT','GRID','DESIGN','✦','·','░','▒','▓'];
-      let w = 0;
-      let h = 0;
-      let cols = 0;
-      let drops = [];
-      let depth = [];
-      const FS = 16;
-
-      function resize() {
-        w = Math.floor(window.innerWidth);
-        h = Math.floor(window.innerHeight);
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
-        canvas.style.width = w + 'px';
-        canvas.style.height = h + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        cols = Math.floor(w / FS) + 1;
-        drops = new Array(cols).fill(0).map(() => Math.random() * -50);
-        depth = new Array(cols).fill(0).map(() => 0.45 + Math.random() * 0.65);
-      }
-
-      function frame() {
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.fillStyle = 'rgba(10, 8, 16, 0.052)';
-        ctx.fillRect(0, 0, w, h);
-
-        ctx.font = FS + 'px "Courier New", monospace';
-        ctx.textBaseline = 'top';
-
-        for (let i = 0; i < cols; i++) {
-          const x = i * FS;
-          const y = drops[i] * FS;
-          const token = TOKENS[Math.floor(Math.random() * TOKENS.length)];
-          const color = PALETTE[(i + Math.floor(drops[i] / 3)) % PALETTE.length];
-          const alpha = 0.16 + depth[i] * 0.58;
-
-          ctx.fillStyle = color;
-          ctx.globalAlpha = alpha;
-          ctx.fillText(token, x, y);
-
-          if (Math.random() < 0.055) {
-            ctx.fillStyle = '#ffffff';
-            ctx.globalAlpha = 0.55 * depth[i];
-            ctx.fillText(token, x, y - FS);
-          }
-
-          drops[i] += 0.055 + depth[i] * 0.105;
-          if (drops[i] * FS > h && Math.random() > 0.982) {
-            drops[i] = -Math.random() * 24;
-            depth[i] = 0.45 + Math.random() * 0.65;
+        @supports not (zoom: 1) {
+          main {
+            transform: scale(var(--resume-scale));
+            transform-origin: top center;
           }
         }
 
-        ctx.globalAlpha = 1;
-        requestAnimationFrame(frame);
+        .hero {
+          padding: 0.65rem 0 0.9rem;
+        }
+
+        h1 {
+          font-size: clamp(3.6rem, 6.8vw, 6.4rem);
+        }
+
+        .role-line {
+          margin-top: 0.55rem;
+        }
+
+        .resume-block {
+          margin-top: 0.25rem;
+          padding: 1rem 1.35rem;
+        }
+
+        .resume-block h2 {
+          font-size: 2.1rem;
+          margin-bottom: 0.3rem;
+        }
+
+        .resume-block p {
+          max-width: none;
+          font-size: 0.96rem;
+          line-height: 1.38;
+        }
+
+        .cards {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          gap: 0.8rem;
+          margin-top: 1rem;
+        }
+
+        .card {
+          padding: 0.8rem 0.9rem 0.95rem;
+        }
+
+        .card h2,
+        .card h3 {
+          font-size: 1.58rem;
+          margin-bottom: 0.2rem;
+        }
+
+        .card p,
+        .card li {
+          font-size: 0.84rem;
+          line-height: 1.32;
+        }
+
+        .card ul {
+          gap: 0.18rem;
+          margin-top: 0.28rem;
+        }
+
+        .big {
+          font-size: 2.25rem;
+          margin: 0.1rem 0 0.08rem;
+        }
+
+        .cards > .card:nth-child(1),
+        .cards > .card:nth-child(2),
+        .cards > .card:nth-child(3) {
+          grid-column: span 4;
+        }
+
+        .feature-card {
+          grid-column: 1 / -1;
+        }
+
+        .experience-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.55rem 1rem;
+          margin-top: 0.45rem;
+        }
+
+        .job {
+          padding-top: 0.45rem;
+        }
+
+        .job-title {
+          font-size: 0.82rem;
+        }
+
+        .job-place {
+          margin: 0.05rem 0 0.15rem;
+        }
+
+        .cards > .card:nth-child(5),
+        .cards > .card:nth-child(6),
+        .cards > .card:nth-child(7) {
+          grid-column: span 4;
+        }
+
+        .repo-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 0.5rem;
+          margin-top: 0.5rem;
+        }
+
+        .repo-item {
+          display: block;
+          color: inherit;
+          text-decoration: none;
+          padding: 0.5rem 0.55rem;
+        }
+
+        .repo-item strong {
+          font-size: 0.66rem;
+        }
+
+        .repo-item span {
+          font-size: 0.74rem;
+          line-height: 1.18;
+        }
+
+        .signature {
+          margin-top: 0.9rem;
+          padding: 0.4rem;
+        }
+
+        .signature .name {
+          font-size: 2.15rem;
+        }
+
+        .signature small {
+          margin-top: 0.4rem;
+          font-size: 0.76rem;
+        }
+
+        .colophon {
+          margin-top: 0.55rem;
+          padding: 0.55rem 0.85rem;
+        }
+
+        .colophon p {
+          font-size: 0.66rem;
+          line-height: 1.25;
+        }
       }
 
-      resize();
-      window.addEventListener('resize', resize);
-      frame();
-    })();
-  </script>
+      @media (min-width: 1250px) {
+        :root {
+          --resume-scale: 1.08;
+        }
+
+        .cards > .card:nth-child(1) {
+          grid-column: span 3;
+        }
+
+        .cards > .card:nth-child(2) {
+          grid-column: span 5;
+        }
+
+        .cards > .card:nth-child(3) {
+          grid-column: span 4;
+        }
+
+        .cards > .card:nth-child(5),
+        .cards > .card:nth-child(6),
+        .cards > .card:nth-child(7) {
+          grid-column: span 4;
+        }
+      }
+
+      @media (min-width: 1600px) and (min-height: 800px) {
+        :root {
+          --resume-scale: 1.22;
+        }
+
+        body {
+          padding-top: 0.85rem;
+          padding-bottom: 7rem;
+        }
+      }
+
+      @media (min-width: 1900px) and (min-height: 900px) {
+        :root {
+          --resume-scale: 1.35;
+        }
+
+        body {
+          padding-top: 0.75rem;
+          padding-bottom: 10rem;
+        }
+      }
+
+      @media (min-width: 2200px) and (min-height: 1000px) {
+        :root {
+          --resume-scale: 1.45;
+        }
+
+        body {
+          padding-bottom: 12rem;
+        }
+      }
+
+      @media (max-width: 700px) {
+        body {
+          padding-top: 1.4rem;
+        }
+        .resume-block,
+        .feature-card,
+        .card:nth-child(3n + 2),
+        .card:nth-child(3n) {
+          transform: none;
+        }
+        .resume-block:hover,
+        .feature-card:hover,
+        .card:hover {
+          transform: translate(-1px, -2px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #matrix-bg {
+          display: none;
+        }
+        body {
+          background: #0a0810;
+        }
+        .card,
+        .resume-block,
+        .feature-card {
+          transition: none;
+        }
+      }
+
+      @media print {
+        @page {
+          size: letter;
+          margin: 0.45in;
+        }
+        body {
+          background: white;
+          color: black;
+          padding: 0;
+        }
+        #matrix-bg,
+        body::after {
+          display: none;
+        }
+        main {
+          width: auto;
+          max-width: none;
+        }
+        .hero {
+          padding: 0 0 1rem;
+        }
+        .resume-block,
+        .card,
+        .feature-card,
+        .repo-item,
+        .colophon {
+          background: white;
+          color: black;
+          border-color: #999;
+          box-shadow: none;
+          transform: none;
+          backdrop-filter: none;
+        }
+        h1,
+        .hello,
+        .role-line,
+        .resume-block h2,
+        .card h2,
+        .card h3,
+        .job-title,
+        .job-place,
+        .repo-item strong,
+        .signature .name,
+        .colophon .stack,
+        p,
+        li,
+        a,
+        span {
+          color: black !important;
+          text-shadow: none !important;
+        }
+        a {
+          text-decoration: underline;
+        }
+        .cards {
+          gap: 0.75rem;
+        }
+      }
+    </style>
+    <link href="../styles/typography.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="nav-placeholder"></div>
+
+    <canvas id="matrix-bg" aria-hidden="true"></canvas>
+
+    <main>
+      <section class="hero" aria-label="Resume introduction">
+        <p class="hello">hi, I'm</p>
+        <h1>brooke <span class="middle">c.</span> howard</h1>
+        <p class="role-line">
+          Graphic Designer · Web Designer · Technical Communicator
+        </p>
+      </section>
+
+      <section class="resume-block" aria-label="Professional profile">
+        <h2>Professional Profile</h2>
+        <p>
+          Technical writer, graphic designer, and web design student with
+          experience creating clear documentation, visual communication systems,
+          digital content, and customer-focused solutions. Skilled in
+          transforming complex information into organized, accessible, and
+          engaging content for print and digital environments.
+        </p>
+      </section>
+
+      <section class="cards" aria-label="Resume details">
+        <article class="card">
+          <h2>Contact</h2>
+          <ul class="contact-list">
+            <li>Everett, WA</li>
+            <li>
+              <a href="mailto:brookehoward2008@gmail.com"
+                >brookehoward2008@gmail.com</a
+              >
+            </li>
+            <li>
+              GitHub:
+              <a href="https://github.com/brookehoward2008-droid"
+                >@brookehoward2008</a
+              >
+            </li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Design Focus</h3>
+          <span class="big">type</span>
+          <p>
+            Typography, publication layout, visual hierarchy, image sequencing,
+            branding, and web page systems.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Tools</h3>
+          <ul>
+            <li>Adobe Photoshop</li>
+            <li>Adobe Illustrator</li>
+            <li>Adobe InDesign</li>
+            <li>CorelDRAW</li>
+            <li>Figma</li>
+            <li>Affinity</li>
+            <li>HTML Canvas</li>
+            <li>GitHub + VS Code</li>
+          </ul>
+        </article>
+
+        <article class="card feature-card">
+          <h2>Relevant Technical &amp; Design Experience</h2>
+          <div class="experience-list">
+            <div class="job">
+              <span class="job-title">Founder / Graphic Designer</span>
+              <span class="job-place">BaBBled LLC</span>
+              <p>
+                Develops brand identity, publication layouts, digital content,
+                and visual systems for an independent creative practice.
+              </p>
+            </div>
+            <div class="job">
+              <span class="job-title"
+                >Game Tester &amp; Quality Assurance Contributor</span
+              >
+              <span class="job-place">Microsoft / Xbox 360</span>
+              <p>
+                Documented software issues, communicated findings with
+                development teams, and maintained detailed testing records.
+              </p>
+            </div>
+            <div class="job">
+              <span class="job-title"
+                >Production Graphic Designer &amp; Customer Service
+                Representative</span
+              >
+              <span class="job-place">Morris Magnets</span>
+              <p>
+                Created production-ready artwork, customer proofs, and
+                specification samples while supporting manufacturing workflows
+                and customer communication.
+              </p>
+            </div>
+            <div class="job">
+              <span class="job-title"
+                >Office Manager &amp; Marketing Support</span
+              >
+              <span class="job-place">Senior Resource Group</span>
+              <p>
+                Designed newsletters, promotional materials, and business
+                communications while managing administrative projects.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Design Skills</h3>
+          <ul>
+            <li>Typography</li>
+            <li>Layout &amp; composition</li>
+            <li>Publication design</li>
+            <li>Brand identity systems</li>
+            <li>Print production</li>
+            <li>Information design</li>
+            <li>Photography</li>
+            <li>Responsive web design</li>
+            <li>HTML &amp; CSS</li>
+            <li>Content development</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Education</h3>
+          <p><strong>Everett Community College</strong></p>
+          <p>
+            Associate of Technical Arts, Graphic &amp; Web Design / GPA: 4.0
+          </p>
+          <p><strong>Capitan High School</strong></p>
+          <p>High School Diploma</p>
+        </article>
+
+        <article class="card">
+          <h3>Professional Development</h3>
+          <p>
+            Coursiv Artificial Intelligence, Prompt Engineering, and Digital
+            Content Creation coursework.
+          </p>
+          <p>President's Club, Everett Community College.</p>
+        </article>
+
+        <article class="card feature-card">
+          <h2>Selected work</h2>
+          <p>
+            Live project views from the clean26 portfolio, with the same
+            image-led presentation used on the home page.
+          </p>
+          <div class="resume-project-grid">
+            <a
+              class="resume-project"
+              href="https://brookehoward2008-droid.github.io/Spaceman-Magazine_Graph-130/final/index.html"
+              ><img
+                src="https://brookehoward2008-droid.github.io/Spaceman-Magazine_Graph-130/images/optimized/21.jpg"
+                alt="Spaceman Magazine project"
+              /><strong>Spaceman Magazine</strong
+              ><span>Editorial publication design</span></a
+            >
+            <a
+              class="resume-project"
+              href="https://brookehoward2008-droid.github.io/theory-of-sigh/"
+              ><img
+                src="https://brookehoward2008-droid.github.io/theory-of-sigh/images/labeled/a58-social-constraint-see-plus-np3s9byoqac-unsplash.jpg"
+                alt="Theory of Sight project"
+              /><strong>Theory of Sight</strong
+              ><span>Image-led visual essay</span></a
+            >
+            <a class="resume-project" href="journal-week-3-bh/"
+              ><img
+                src="journal-week-3-bh/assets/week3-card.jpg"
+                alt="Week 3 journal project"
+              /><strong>Week 3 Journal</strong
+              ><span>Sequencing and visual psychology</span></a
+            >
+            <a class="resume-project" href="journal-week-4-bh/"
+              ><img
+                src="journal-week-4-bh/assets/week4-card.jpg"
+                alt="Week 4 journal project"
+              /><strong>Week 4 Journal</strong
+              ><span>Photography and editorial rhythm</span></a
+            >
+            <a class="resume-project" href="journal-week-5-bh/"
+              ><img
+                src="journal-week-5-bh/assets/surreal-seville-loop.gif"
+                alt="Week 5 journal project"
+              /><strong>Week 5 Journal</strong
+              ><span>Motion, place, and composition</span></a
+            >
+            <a class="resume-project" href="journal-week-6-bh/"
+              ><img
+                src="../assets/previews/stone-layer.webp"
+                alt="Week 6 journal project"
+              /><strong>Week 6 Journal</strong
+              ><span>Landscape and material study</span></a
+            >
+            <a class="resume-project" href="history-refactor.html"
+              ><img
+                src="../images/history-hero-bg.jpg"
+                alt="History project"
+              /><strong>Art-history magazine</strong
+              ><span>Research and information hierarchy</span></a
+            >
+            <a class="resume-project" href="../index.html#work"
+              ><img
+                src="../images/resume-card.jpg"
+                alt="Resume typography project"
+              /><strong>Resume / Typography</strong
+              ><span>Personal portfolio system</span></a
+            >
+          </div>
+        </article>
+
+        <article class="card feature-card">
+          <h2>Creative Project Relevance</h2>
+          <div class="repo-grid">
+            <div class="repo-item">
+              <strong>School portfolio hub</strong
+              ><span
+                >GitHub Pages structure, navigation, project organization, and
+                page-level presentation.</span
+              >
+            </div>
+            <div class="repo-item">
+              <strong>Editorial web issue</strong
+              ><span
+                >Image sequencing, visual psychology, typography, and
+                publication-style layout for the web.</span
+              >
+            </div>
+            <div class="repo-item">
+              <strong>Art-history magazine concept</strong
+              ><span
+                >Research, curation, visual hierarchy, article structure, and
+                web delivery.</span
+              >
+            </div>
+            <div class="repo-item">
+              <strong>Personal portfolio system</strong
+              ><span
+                >Creative identity, project presentation, professional voice,
+                and visual organization.</span
+              >
+            </div>
+            <div class="repo-item">
+              <strong>Graphics and product presentation</strong
+              ><span
+                >Digital graphics, product display thinking, image treatment,
+                and creative commerce assets.</span
+              >
+            </div>
+            <div class="repo-item">
+              <strong>Material design concept</strong
+              ><span
+                >Object, texture, craft, and ceramic-inspired visual systems
+                translated into a digital format.</span
+              >
+            </div>
+            <div class="repo-item">
+              <strong>Fluid Dimensions</strong
+              ><span
+                >Responsive layout, viewport sizing, EM/REM units, percentages,
+                and fluid web production.</span
+              >
+            </div>
+            <div class="repo-item">
+              <strong>Workflow and front-end studies</strong
+              ><span
+                >CSS research, structured project thinking, AI-assisted workflow
+                systems, and pattern awareness.</span
+              >
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <p class="signature">
+        <span class="name">Brooke</span>
+        <small
+          >BaBBled LLC · Ink that Speaks · Resume page by Brooke C.
+          Howard</small
+        >
+      </p>
+
+      <footer class="colophon">
+        <p class="stack">Built with HTML · CSS · JavaScript</p>
+        <p>
+          Animated HTML Canvas Matrix background, graphic resume content, and
+          project descriptions.
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        const canvas = document.getElementById("matrix-bg");
+        const ctx = canvas.getContext("2d");
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const PALETTE = [
+          "#267b72",
+          "#ff2daa",
+          "#3aa094",
+          "#c5e5e1",
+          "#ff2daa",
+          "#ffd35c",
+          "#ff6b5a",
+          "#f5efdf",
+          "#ff2daa",
+        ];
+        const TOKENS = [
+          "0",
+          "1",
+          "B",
+          "R",
+          "O",
+          "O",
+          "K",
+          "E",
+          "BB",
+          "CSS",
+          "HTML",
+          "TYPE",
+          "PRINT",
+          "GRID",
+          "DESIGN",
+          "✦",
+          "·",
+          "░",
+          "▒",
+          "▓",
+        ];
+        let w = 0;
+        let h = 0;
+        let cols = 0;
+        let drops = [];
+        let depth = [];
+        const FS = 16;
+
+        function resize() {
+          w = Math.floor(window.innerWidth);
+          h = Math.floor(window.innerHeight);
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          canvas.style.width = w + "px";
+          canvas.style.height = h + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          cols = Math.floor(w / FS) + 1;
+          drops = new Array(cols).fill(0).map(() => Math.random() * -50);
+          depth = new Array(cols)
+            .fill(0)
+            .map(() => 0.45 + Math.random() * 0.65);
+        }
+
+        function frame() {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.fillStyle = "rgba(10, 8, 16, 0.052)";
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.font = FS + 'px "Courier New", monospace';
+          ctx.textBaseline = "top";
+
+          for (let i = 0; i < cols; i++) {
+            const x = i * FS;
+            const y = drops[i] * FS;
+            const token = TOKENS[Math.floor(Math.random() * TOKENS.length)];
+            const color =
+              PALETTE[(i + Math.floor(drops[i] / 3)) % PALETTE.length];
+            const alpha = 0.16 + depth[i] * 0.58;
+
+            ctx.fillStyle = color;
+            ctx.globalAlpha = alpha;
+            ctx.fillText(token, x, y);
+
+            if (Math.random() < 0.055) {
+              ctx.fillStyle = "#ffffff";
+              ctx.globalAlpha = 0.55 * depth[i];
+              ctx.fillText(token, x, y - FS);
+            }
+
+            drops[i] += 0.055 + depth[i] * 0.105;
+            if (drops[i] * FS > h && Math.random() > 0.982) {
+              drops[i] = -Math.random() * 24;
+              depth[i] = 0.45 + Math.random() * 0.65;
+            }
+          }
+
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(frame);
+        }
+
+        resize();
+        window.addEventListener("resize", resize);
+        frame();
+      })();
+    </script>
     <script src="../scripts/nav.js"></script>
-</body>
+  </body>
 </html>
-
-

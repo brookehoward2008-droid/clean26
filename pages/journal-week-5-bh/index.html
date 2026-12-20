@@ -2,362 +2,396 @@
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="author" content="Brooke" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Journal Week 5 | Brooke Howard</title>
-		<style>
-			* {
-				box-sizing: border-box;
-				margin: 0;
-				padding: 0;
-			}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="author" content="Brooke" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Journal Week 5 | Brooke Howard</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-			html,
-			body {
-				min-height: 100%;
-				font-family: Georgia, "Times New Roman", serif;
-				background: #0c1210;
-				color: #f7f4ef;
-			}
+      html,
+      body {
+        min-height: 100%;
+        font-family: Georgia, "Times New Roman", serif;
+        background: #0c1210;
+        color: #f7f4ef;
+      }
 
-			body {
-				overflow-x: hidden;
-			}
+      body {
+        overflow-x: hidden;
+      }
 
-			.page-shell {
-				position: relative;
-				min-height: 100vh;
-				width: 100%;
-			}
+      .page-shell {
+        position: relative;
+        min-height: 100vh;
+        width: 100%;
+      }
 
-			.live-background {
-				position: fixed;
-				inset: 0;
-				z-index: 0;
-				background:
-					linear-gradient(90deg, rgba(8, 11, 9, 0.1), rgba(8, 11, 9, 0.28)),
-					url("assets/surreal-seville-loop.gif") center / cover no-repeat;
-				filter: saturate(0.95) contrast(1.04) brightness(0.84);
-				transform: scale(1.02);
-			}
+      .live-background {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background:
+          linear-gradient(90deg, rgba(8, 11, 9, 0.1), rgba(8, 11, 9, 0.28)),
+          url("assets/surreal-seville-loop.gif") center / cover no-repeat;
+        filter: saturate(0.95) contrast(1.04) brightness(0.84);
+        transform: scale(1.02);
+      }
 
-			.video-overlay {
-				position: fixed;
-				inset: 0;
-				background: linear-gradient(
-					180deg,
-					rgba(5, 7, 6, 0.18) 0%,
-					rgba(5, 7, 6, 0.34) 54%,
-					rgba(5, 7, 6, 0.58) 100%
-				);
-				z-index: 1;
-			}
+      .video-overlay {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(5, 7, 6, 0.18) 0%,
+          rgba(5, 7, 6, 0.34) 54%,
+          rgba(5, 7, 6, 0.58) 100%
+        );
+        z-index: 1;
+      }
 
-			.journal-layout {
-				position: relative;
-				z-index: 2;
-				min-height: 100vh;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				padding: 4rem 1.5rem;
-			}
+      .journal-layout {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4rem 1.5rem;
+      }
 
-			.poem-panel {
-				position: relative;
-				width: min(900px, 100%);
-				min-height: 70vh;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				padding: 4rem 2rem;
-				border-radius: 6px;
-				background: rgba(12, 13, 13, 0.12);
-				border: 1px solid rgba(255, 255, 255, 0.16);
-				backdrop-filter: blur(1.5px);
-				-webkit-backdrop-filter: blur(1.5px);
-				overflow: hidden;
-				box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
-			}
+      .poem-panel {
+        position: relative;
+        width: min(900px, 100%);
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4rem 2rem;
+        border-radius: 6px;
+        background: rgba(12, 13, 13, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(1.5px);
+        -webkit-backdrop-filter: blur(1.5px);
+        overflow: hidden;
+        box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+      }
 
-			.bubble-art {
-				position: absolute;
-				top: 50%;
-				left: 50%;
-				width: min(380px, 60vw);
-				height: min(380px, 60vw);
-				max-width: 420px;
-				max-height: 420px;
-				transform: translate(-50%, -50%);
-				opacity: 0.42;
-				z-index: 1;
-				pointer-events: none;
-				border-radius: 50%;
-				background:
-					radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.52), transparent 24%),
-					radial-gradient(circle at 65% 38%, rgba(255, 203, 239, 0.55), transparent 22%),
-					radial-gradient(circle at 52% 72%, rgba(185, 164, 255, 0.5), transparent 28%),
-					radial-gradient(circle at 50% 50%, rgba(219, 190, 255, 0.22), rgba(94, 67, 141, 0.08) 62%, transparent 70%);
-				filter: blur(1px) drop-shadow(0 0 26px rgba(216, 179, 255, 0.18));
-			}
+      .bubble-art {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: min(380px, 60vw);
+        height: min(380px, 60vw);
+        max-width: 420px;
+        max-height: 420px;
+        transform: translate(-50%, -50%);
+        opacity: 0.42;
+        z-index: 1;
+        pointer-events: none;
+        border-radius: 50%;
+        background:
+          radial-gradient(
+            circle at 30% 30%,
+            rgba(255, 255, 255, 0.52),
+            transparent 24%
+          ),
+          radial-gradient(
+            circle at 65% 38%,
+            rgba(255, 203, 239, 0.55),
+            transparent 22%
+          ),
+          radial-gradient(
+            circle at 52% 72%,
+            rgba(185, 164, 255, 0.5),
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at 50% 50%,
+            rgba(219, 190, 255, 0.22),
+            rgba(94, 67, 141, 0.08) 62%,
+            transparent 70%
+          );
+        filter: blur(1px) drop-shadow(0 0 26px rgba(216, 179, 255, 0.18));
+      }
 
-			.poem-copy {
-				position: relative;
-				z-index: 2;
-				width: min(560px, 100%);
-				text-align: left;
-				margin-left: min(10vw, 6rem);
-			}
+      .poem-copy {
+        position: relative;
+        z-index: 2;
+        width: min(560px, 100%);
+        text-align: left;
+        margin-left: min(10vw, 6rem);
+      }
 
-			.eyebrow {
-				font-family: Arial, Helvetica, sans-serif;
-				font-size: 0.72rem;
-				letter-spacing: 0.22em;
-				text-transform: uppercase;
-				color: rgba(255, 255, 255, 0.74);
-				margin-bottom: 0.9rem;
-			}
+      .eyebrow {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.74);
+        margin-bottom: 0.9rem;
+      }
 
-			h1 {
-				font-size: clamp(2.4rem, 5vw, 4.25rem);
-				font-weight: 400;
-				line-height: 1;
-				margin-bottom: 1.6rem;
-				color: #ffffff;
-				text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
-			}
+      h1 {
+        font-size: clamp(2.4rem, 5vw, 4.25rem);
+        font-weight: 400;
+        line-height: 1;
+        margin-bottom: 1.6rem;
+        color: #ffffff;
+        text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+      }
 
-			.poem {
-				display: flex;
-				flex-direction: column;
-				gap: 1.1rem;
-			}
+      .poem {
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+      }
 
-			.poem p {
-				font-size: clamp(1.02rem, 1.6vw, 1.22rem);
-				line-height: 1.65;
-				max-width: 28ch;
-				color: rgba(255, 248, 243, 0.95);
-				text-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
-			}
+      .poem p {
+        font-size: clamp(1.02rem, 1.6vw, 1.22rem);
+        line-height: 1.65;
+        max-width: 28ch;
+        color: rgba(255, 248, 243, 0.95);
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
+      }
 
-			.sound-toggle {
-				position: fixed;
-				right: clamp(1rem, 4vw, 2rem);
-				bottom: clamp(1rem, 4vw, 2rem);
-				z-index: 5;
-				min-height: 2.6rem;
-				padding: 0.62rem 0.9rem;
-				color: rgba(255, 248, 238, 0.94);
-				background: rgba(7, 8, 8, 0.44);
-				border: 1px solid rgba(255, 248, 238, 0.3);
-				border-radius: 999px;
-				cursor: pointer;
-				font-family: Arial, Helvetica, sans-serif;
-				font-size: 0.68rem;
-				font-weight: 700;
-				letter-spacing: 0.16em;
-				text-transform: uppercase;
-				backdrop-filter: blur(5px);
-				-webkit-backdrop-filter: blur(5px);
-			}
+      .sound-toggle {
+        position: fixed;
+        right: clamp(1rem, 4vw, 2rem);
+        bottom: clamp(1rem, 4vw, 2rem);
+        z-index: 5;
+        min-height: 2.6rem;
+        padding: 0.62rem 0.9rem;
+        color: rgba(255, 248, 238, 0.94);
+        background: rgba(7, 8, 8, 0.44);
+        border: 1px solid rgba(255, 248, 238, 0.3);
+        border-radius: 999px;
+        cursor: pointer;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+      }
 
-			.sound-toggle:hover,
-			.sound-toggle:focus-visible,
-			.sound-toggle[aria-pressed="true"] {
-				background: rgba(48, 38, 22, 0.62);
-				border-color: rgba(255, 248, 238, 0.58);
-			}
+      .sound-toggle:hover,
+      .sound-toggle:focus-visible,
+      .sound-toggle[aria-pressed="true"] {
+        background: rgba(48, 38, 22, 0.62);
+        border-color: rgba(255, 248, 238, 0.58);
+      }
 
-			@media (min-width: 900px) {
-				.live-background {
-					background-position: center 46%;
-				}
-			}
+      @media (min-width: 900px) {
+        .live-background {
+          background-position: center 46%;
+        }
+      }
 
-			@media (max-width: 768px) {
-				.journal-layout {
-					padding: 2rem 1rem;
-				}
+      @media (max-width: 768px) {
+        .journal-layout {
+          padding: 2rem 1rem;
+        }
 
-				.poem-panel {
-					padding: 2.5rem 1.25rem;
-					border-radius: 22px;
-					min-height: auto;
-				}
+        .poem-panel {
+          padding: 2.5rem 1.25rem;
+          border-radius: 22px;
+          min-height: auto;
+        }
 
-				.bubble-art {
-					width: min(280px, 70vw);
-					height: min(280px, 70vw);
-					opacity: 0.34;
-				}
+        .bubble-art {
+          width: min(280px, 70vw);
+          height: min(280px, 70vw);
+          opacity: 0.34;
+        }
 
-				.poem-copy {
-					width: 100%;
-					margin-left: 0;
-				}
+        .poem-copy {
+          width: 100%;
+          margin-left: 0;
+        }
 
-				.poem p {
-					max-width: 100%;
-				}
-			}
-		</style>
-	  <link href="../../styles/typography.css" rel="stylesheet">
+        .poem p {
+          max-width: 100%;
+        }
+      }
+    </style>
+    <link href="../../styles/typography.css" rel="stylesheet" />
     <link href="../../styles/site-links.css" rel="stylesheet" />
-</head>
-	<body>
+  </head>
+  <body>
     <div id="nav-placeholder"></div>
     <script src="../../scripts/nav.js"></script>
-		<audio id="more-audio" preload="auto" loop autoplay>
-			<source src="assets/jaw-harp.mp3?v=more-sound-1" type="audio/mpeg" />
-		</audio>
+    <audio id="more-audio" preload="auto" loop autoplay>
+      <source src="assets/jaw-harp.mp3?v=more-sound-1" type="audio/mpeg" />
+    </audio>
 
-		<div class="page-shell">
-			<div class="live-background" aria-hidden="true"></div>
-			<div class="video-overlay"></div>
+    <div class="page-shell">
+      <div class="live-background" aria-hidden="true"></div>
+      <div class="video-overlay"></div>
 
-			<main class="journal-layout">
-				<section class="poem-panel">
-					<div class="bubble-art" aria-hidden="true"></div>
+      <main class="journal-layout">
+        <section class="poem-panel">
+          <div class="bubble-art" aria-hidden="true"></div>
 
-					<div class="poem-copy">
-						<p class="eyebrow">Journal Week 5</p>
-						<h1>More</h1>
+          <div class="poem-copy">
+            <p class="eyebrow">Journal Week 5</p>
+            <h1>More</h1>
 
-						<div class="poem">
-							<p>I want more time<br />that does not belong<br />to a clock.</p>
+            <div class="poem">
+              <p>I want more time<br />that does not belong<br />to a clock.</p>
 
-							<p>
-								More mornings<br />with nowhere pressing<br />against my chest.
-							</p>
+              <p>
+                More mornings<br />with nowhere pressing<br />against my chest.
+              </p>
 
-							<p>A camera in my hand.</p>
+              <p>A camera in my hand.</p>
 
-							<p>Light resting<br />on the side of a building.</p>
+              <p>Light resting<br />on the side of a building.</p>
 
-							<p>A child talking<br />and me<br />actually there.</p>
+              <p>A child talking<br />and me<br />actually there.</p>
 
-							<p>Not folding laundry<br />inside my head.</p>
+              <p>Not folding laundry<br />inside my head.</p>
 
-							<p>Not answering<br />tomorrow<br />before today is finished.</p>
+              <p>Not answering<br />tomorrow<br />before today is finished.</p>
 
-							<p>
-								I want to make things<br />that do not need<br />to become
-								anything.
-							</p>
+              <p>
+                I want to make things<br />that do not need<br />to become
+                anything.
+              </p>
 
-							<p>A page.</p>
+              <p>A page.</p>
 
-							<p>A photograph.</p>
+              <p>A photograph.</p>
 
-							<p>A sentence<br />I do not correct.</p>
+              <p>A sentence<br />I do not correct.</p>
 
-							<p>I want to leave<br />the crooked line<br />where it is.</p>
+              <p>I want to leave<br />the crooked line<br />where it is.</p>
 
-							<p>Let the blurry picture<br />keep breathing.</p>
+              <p>Let the blurry picture<br />keep breathing.</p>
 
-							<p>Let unfinished<br />mean alive.</p>
+              <p>Let unfinished<br />mean alive.</p>
 
-							<p>The steps are small.</p>
+              <p>The steps are small.</p>
 
-							<p>Charge the camera.</p>
+              <p>Charge the camera.</p>
 
-							<p>Open the notebook.</p>
+              <p>Open the notebook.</p>
 
-							<p>Put the phone<br />in another room.</p>
+              <p>Put the phone<br />in another room.</p>
 
-							<p>Ten minutes.</p>
+              <p>Ten minutes.</p>
 
-							<p>One walk.</p>
+              <p>One walk.</p>
 
-							<p>One quiet hour<br />protected<br />like a small flame.</p>
+              <p>One quiet hour<br />protected<br />like a small flame.</p>
 
-							<p>I have spent years<br />surviving.</p>
+              <p>I have spent years<br />surviving.</p>
 
-							<p>Now I want<br />to notice.</p>
+              <p>Now I want<br />to notice.</p>
 
-							<p>The table.</p>
+              <p>The table.</p>
 
-							<p>The voices.</p>
+              <p>The voices.</p>
 
-							<p>The evening light<br />moving across the floor.</p>
+              <p>The evening light<br />moving across the floor.</p>
 
-							<p>My own hands<br />still capable<br />of making something.</p>
+              <p>My own hands<br />still capable<br />of making something.</p>
 
-							<p>My life<br />already happening.</p>
+              <p>My life<br />already happening.</p>
 
-							<p>Here.</p>
+              <p>Here.</p>
 
-							<p>Before I am ready.</p>
-						</div>
-					</div>
-				</section>
-			</main>
-		</div>
-		<button class="sound-toggle" type="button" aria-pressed="false">sound waiting</button>
-		<script>
-			const moreAudio = document.getElementById("more-audio");
-			const moreSoundToggle = document.querySelector(".sound-toggle");
+              <p>Before I am ready.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <button class="sound-toggle" type="button" aria-pressed="false">
+      sound waiting
+    </button>
+    <script>
+      const moreAudio = document.getElementById("more-audio");
+      const moreSoundToggle = document.querySelector(".sound-toggle");
 
-			if (moreAudio && moreSoundToggle) {
-				moreAudio.volume = 0.36;
+      if (moreAudio && moreSoundToggle) {
+        moreAudio.volume = 0.36;
 
-				const setSoundState = (active) => {
-					moreSoundToggle.setAttribute("aria-pressed", String(active));
-					moreSoundToggle.textContent = active ? "sound playing" : "start sound";
-				};
+        const setSoundState = (active) => {
+          moreSoundToggle.setAttribute("aria-pressed", String(active));
+          moreSoundToggle.textContent = active
+            ? "sound playing"
+            : "start sound";
+        };
 
-				const removeUnlockListeners = () => {
-					window.removeEventListener("pointerdown", unlockMoreSound);
-					window.removeEventListener("touchstart", unlockMoreSound);
-					window.removeEventListener("mousedown", unlockMoreSound);
-					window.removeEventListener("keydown", unlockMoreSound);
-					window.removeEventListener("wheel", unlockMoreSound);
-				};
+        const removeUnlockListeners = () => {
+          window.removeEventListener("pointerdown", unlockMoreSound);
+          window.removeEventListener("touchstart", unlockMoreSound);
+          window.removeEventListener("mousedown", unlockMoreSound);
+          window.removeEventListener("keydown", unlockMoreSound);
+          window.removeEventListener("wheel", unlockMoreSound);
+        };
 
-				const playMoreSound = async () => {
-					try {
-						await moreAudio.play();
-						setSoundState(true);
-						removeUnlockListeners();
-						return true;
-					} catch {
-						setSoundState(false);
-						return false;
-					}
-				};
+        const playMoreSound = async () => {
+          try {
+            await moreAudio.play();
+            setSoundState(true);
+            removeUnlockListeners();
+            return true;
+          } catch {
+            setSoundState(false);
+            return false;
+          }
+        };
 
-				function unlockMoreSound(event) {
-					if (event.target.closest && event.target.closest(".sound-toggle")) return;
-					if (!moreAudio.paused) return;
-					playMoreSound();
-				}
+        function unlockMoreSound(event) {
+          if (event.target.closest && event.target.closest(".sound-toggle"))
+            return;
+          if (!moreAudio.paused) return;
+          playMoreSound();
+        }
 
-				moreSoundToggle.addEventListener("click", async () => {
-					if (!moreAudio.paused) {
-						moreAudio.pause();
-						setSoundState(false);
-						return;
-					}
+        moreSoundToggle.addEventListener("click", async () => {
+          if (!moreAudio.paused) {
+            moreAudio.pause();
+            setSoundState(false);
+            return;
+          }
 
-					await playMoreSound();
-				});
+          await playMoreSound();
+        });
 
-				moreAudio.addEventListener("pause", () => setSoundState(false));
+        moreAudio.addEventListener("pause", () => setSoundState(false));
 
-				playMoreSound().then((started) => {
-					if (!started) {
-						const unlockOptions = { passive: true };
-						window.addEventListener("pointerdown", unlockMoreSound, unlockOptions);
-						window.addEventListener("touchstart", unlockMoreSound, unlockOptions);
-						window.addEventListener("mousedown", unlockMoreSound, unlockOptions);
-						window.addEventListener("keydown", unlockMoreSound);
-						window.addEventListener("wheel", unlockMoreSound, unlockOptions);
-					}
-				});
-			}
-		</script>
-</body>
+        playMoreSound().then((started) => {
+          if (!started) {
+            const unlockOptions = { passive: true };
+            window.addEventListener(
+              "pointerdown",
+              unlockMoreSound,
+              unlockOptions,
+            );
+            window.addEventListener(
+              "touchstart",
+              unlockMoreSound,
+              unlockOptions,
+            );
+            window.addEventListener(
+              "mousedown",
+              unlockMoreSound,
+              unlockOptions,
+            );
+            window.addEventListener("keydown", unlockMoreSound);
+            window.addEventListener("wheel", unlockMoreSound, unlockOptions);
+          }
+        });
+      }
+    </script>
+  </body>
 </html>

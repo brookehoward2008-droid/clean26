@@ -17,18 +17,26 @@ if (video) {
   }
 }
 
-const soundToggle = document.querySelector('.sound-toggle');
+const soundToggle = document.querySelector(".sound-toggle");
 if (ambientAudio && soundToggle) {
   ambientAudio.volume = 0.36;
   const syncSound = () => {
-    soundToggle.setAttribute('aria-pressed', String(!ambientAudio.paused));
-    soundToggle.textContent = ambientAudio.paused ? 'Play ambient sound' : 'Pause ambient sound';
+    soundToggle.setAttribute("aria-pressed", String(!ambientAudio.paused));
+    soundToggle.textContent = ambientAudio.paused
+      ? "Play ambient sound"
+      : "Pause ambient sound";
   };
-  ambientAudio.addEventListener('play', syncSound);
-  ambientAudio.addEventListener('pause', syncSound);
-  soundToggle.addEventListener('click', async () => {
-    if (!ambientAudio.paused) { ambientAudio.pause(); return; }
-    try { await ambientAudio.play(); }
-    catch { soundToggle.textContent = 'Retry ambient sound'; }
+  ambientAudio.addEventListener("play", syncSound);
+  ambientAudio.addEventListener("pause", syncSound);
+  soundToggle.addEventListener("click", async () => {
+    if (!ambientAudio.paused) {
+      ambientAudio.pause();
+      return;
+    }
+    try {
+      await ambientAudio.play();
+    } catch {
+      soundToggle.textContent = "Retry ambient sound";
+    }
   });
 }

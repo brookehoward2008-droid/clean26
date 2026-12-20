@@ -72,7 +72,10 @@ body {
   opacity: 0;
   overflow: hidden;
   padding: 0 1em;
-  transition: max-height 0.45s ease, opacity 0.3s ease, padding 0.3s ease;
+  transition:
+    max-height 0.45s ease,
+    opacity 0.3s ease,
+    padding 0.3s ease;
 }
 
 .i-am-not-amish.active {
@@ -184,7 +187,10 @@ body {
   display: block;
   width: 34px;
   border-radius: 999px;
-  transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    width 0.3s ease;
 }
 
 .top-bun {
@@ -284,10 +290,14 @@ body {
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-    transition: max-height 0.45s ease, opacity 0.3s ease;
+    transition:
+      max-height 0.45s ease,
+      opacity 0.3s ease;
     width: 100%;
     background-color: #1e242b;
-    background-image: linear-gradient(rgba(20, 25, 30, 0.34), rgba(20, 25, 30, 0.46)), url("../images/120643-hamburger-picture-hd.jpg");
+    background-image:
+      linear-gradient(rgba(20, 25, 30, 0.34), rgba(20, 25, 30, 0.46)),
+      url("../images/120643-hamburger-picture-hd.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

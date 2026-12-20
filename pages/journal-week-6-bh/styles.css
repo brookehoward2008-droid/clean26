@@ -54,7 +54,11 @@ body {
   z-index: 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 20% 70%, rgba(197, 138, 73, 0.28), transparent 34%),
+    radial-gradient(
+      circle at 20% 70%,
+      rgba(197, 138, 73, 0.28),
+      transparent 34%
+    ),
     linear-gradient(120deg, #26150d 0%, #76503c 44%, #e0bf84 100%);
 }
 
@@ -76,7 +80,11 @@ body {
   opacity: 0;
   background:
     radial-gradient(circle at 22% 74%, rgba(95, 47, 28, 0.42), transparent 34%),
-    radial-gradient(circle at 78% 20%, rgba(244, 213, 153, 0.34), transparent 38%),
+    radial-gradient(
+      circle at 78% 20%,
+      rgba(244, 213, 153, 0.34),
+      transparent 38%
+    ),
     linear-gradient(135deg, rgba(30, 14, 9, 0.88), rgba(145, 93, 52, 0.42));
   transition: opacity 320ms ease;
 }
@@ -90,8 +98,17 @@ body.video-not-ready .video-fallback {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(16, 10, 7, 0.08) 0%, rgba(16, 10, 7, 0.04) 42%, rgba(255, 246, 231, 0.18) 100%),
-    linear-gradient(180deg, rgba(255, 251, 241, 0.09) 0%, rgba(255, 251, 241, 0.22) 100%);
+    linear-gradient(
+      90deg,
+      rgba(16, 10, 7, 0.08) 0%,
+      rgba(16, 10, 7, 0.04) 42%,
+      rgba(255, 246, 231, 0.18) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 251, 241, 0.09) 0%,
+      rgba(255, 251, 241, 0.22) 100%
+    );
 }
 
 .journal-shell {
@@ -228,7 +245,9 @@ h1 {
   overflow: hidden;
   background: rgba(255, 249, 237, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.54);
-  box-shadow: 0 1.4rem 4.2rem var(--shadow), inset 0 0 0 1px rgba(92, 58, 36, 0.2);
+  box-shadow:
+    0 1.4rem 4.2rem var(--shadow),
+    inset 0 0 0 1px rgba(92, 58, 36, 0.2);
   backdrop-filter: blur(7px) saturate(0.95);
 }
 
@@ -238,8 +257,16 @@ h1 {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(255, 252, 244, 0.58), rgba(255, 250, 241, 0.44)),
-    radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.24), transparent 44%);
+    linear-gradient(
+      90deg,
+      rgba(255, 252, 244, 0.58),
+      rgba(255, 250, 241, 0.44)
+    ),
+    radial-gradient(
+      circle at 25% 20%,
+      rgba(255, 255, 255, 0.24),
+      transparent 44%
+    );
   pointer-events: none;
 }
 

@@ -6,7 +6,7 @@
 }
 
 header {
-  padding-top: .8em;
+  padding-top: 0.8em;
 }
 
 h1 {
@@ -41,12 +41,12 @@ nav a:visited {
   float: left;
   width: auto;
   max-width: 45%;
-  padding: .5em 1em 1em 1em;
+  padding: 0.5em 1em 1em 1em;
 }
 
 .image-right {
   float: right;
   width: auto;
   max-width: 45%;
-  padding: .5em 1em 1em 1em;
+  padding: 0.5em 1em 1em 1em;
 }

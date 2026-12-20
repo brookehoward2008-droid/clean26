@@ -30,7 +30,7 @@ figure {
 
 header {
   color: #44a5b5;
-  padding: .5em 0 .4em 0;
+  padding: 0.5em 0 0.4em 0;
 }
 
 .content {
@@ -55,7 +55,7 @@ nav a:link,
 nav a:visited {
   display: block;
   width: 100%;
-  padding: .7em;
+  padding: 0.7em;
   text-align: center;
   text-decoration: none;
   background-color: #44a5b5;
@@ -76,7 +76,7 @@ figure {
 }
 
 figcaption {
-  font-size: .7em;
+  font-size: 0.7em;
 }
 
 img {
@@ -105,7 +105,7 @@ h1,
 h2,
 h3 {
   font-family: "National Park", Arial, sans-serif;
-  padding: 0 .45em;
+  padding: 0 0.45em;
   font-weight: 500;
 }
 
@@ -115,16 +115,16 @@ h1 {
 }
 
 h2 {
-  font-size: .85em;
+  font-size: 0.85em;
   line-height: 1.3;
-  padding-top: .2em;
+  padding-top: 0.2em;
 }
 
 h3 {
   font-size: 1.2em;
   line-height: 1.3;
   padding-top: 1em;
-  padding-bottom: .4em;
+  padding-bottom: 0.4em;
 }
 
 h4,
@@ -148,7 +148,7 @@ footer {
 }
 
 footer p {
-  font-size: .8em;
+  font-size: 0.8em;
   padding: 0;
 }
 
@@ -164,7 +164,7 @@ footer p {
   width: 100%;
   background-color: rgba(255, 255, 255, 0.8);
   color: #44a5b5;
-  padding: .8em;
+  padding: 0.8em;
 }
 
 .sidebar a {

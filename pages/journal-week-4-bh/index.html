@@ -1,356 +1,421 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="author" content="Brooke">
-  <meta name="description" content="Journal Week 4 cloud poem over a live storytelling background.">
-  <title>Journal Week 4 | How I Grew My Cloud</title>
-  <style>
-    @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Brooke" />
+    <meta
+      name="description"
+      content="Journal Week 4 cloud poem over a live storytelling background."
+    />
+    <title>Journal Week 4 | How I Grew My Cloud</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    :root {
-      --cream: #fff4cf;
-      --gold: #ffd171;
-      --shadow: rgba(5, 18, 22, 0.64);
-      --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-      --sans: Arial, Helvetica, sans-serif;
-    }
+      :root {
+        --cream: #fff4cf;
+        --gold: #ffd171;
+        --shadow: rgba(5, 18, 22, 0.64);
+        --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        --sans: Arial, Helvetica, sans-serif;
+      }
 
-    html {
-      min-height: 100%;
-      background: #07171c;
-    }
+      html {
+        min-height: 100%;
+        background: #07171c;
+      }
 
-    body {
-      min-width: 320px;
-      min-height: 100%;
-      overflow-x: hidden;
-      color: var(--cream);
-      background: #07171c;
-      font-family: var(--display);
-      text-rendering: optimizeLegibility;
-    }
+      body {
+        min-width: 320px;
+        min-height: 100%;
+        overflow-x: hidden;
+        color: var(--cream);
+        background: #07171c;
+        font-family: var(--display);
+        text-rendering: optimizeLegibility;
+      }
 
-    a {
-      color: inherit;
-    }
+      a {
+        color: inherit;
+      }
 
-    .skip-link {
-      position: fixed;
-      top: 1rem;
-      left: 1rem;
-      z-index: 20;
-      padding: 0.7rem 0.85rem;
-      color: var(--ink);
-      background: var(--cream);
-      transform: translateY(-180%);
-    }
+      .skip-link {
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+        z-index: 20;
+        padding: 0.7rem 0.85rem;
+        color: var(--ink);
+        background: var(--cream);
+        transform: translateY(-180%);
+      }
 
-    .skip-link:focus {
-      transform: none;
-    }
+      .skip-link:focus {
+        transform: none;
+      }
 
-    .live-background {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 28% 62%, rgba(255, 209, 113, 0.18), transparent 24rem),
-        linear-gradient(145deg, #07171c, #173c42);
-    }
+      .live-background {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 28% 62%,
+            rgba(255, 209, 113, 0.18),
+            transparent 24rem
+          ),
+          linear-gradient(145deg, #07171c, #173c42);
+      }
 
-    .live-background video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transform: scale(1.045);
-      filter: saturate(1.04) contrast(1.04) brightness(0.74) blur(0.7px);
-    }
-
-    .live-background::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 36% 46%, rgba(255, 224, 160, 0.12), transparent 26rem),
-        linear-gradient(90deg, rgba(3, 12, 16, 0.88) 0%, rgba(3, 12, 16, 0.72) 34%, rgba(3, 12, 16, 0.16) 61%, rgba(3, 12, 16, 0.28) 100%),
-        linear-gradient(180deg, rgba(5, 17, 22, 0.06), rgba(5, 17, 22, 0.76));
-      pointer-events: none;
-    }
-
-    .page {
-      position: relative;
-      z-index: 2;
-      width: min(100%, 118rem);
-      min-height: 100svh;
-      margin: 0 auto;
-      padding: clamp(1rem, 3.2vw, 3rem) clamp(0.85rem, 2.7vw, 2.7rem);
-    }
-
-    .top-line,
-    .return-link {
-      font-family: var(--sans);
-      font-size: clamp(0.66rem, 1vw, 0.76rem);
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      text-shadow: 0 0.18rem 1rem rgba(0, 0, 0, 0.58);
-    }
-
-    .top-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      color: rgba(255, 248, 222, 0.9);
-    }
-
-    .stage {
-      width: clamp(22rem, 36vw, 38rem);
-      min-height: calc(100svh - clamp(6rem, 12vw, 10rem));
-      padding: clamp(1.4rem, 3.4vw, 3.2rem) 0;
-    }
-
-    .title-block {
-      max-width: clamp(18rem, 32vw, 26rem);
-      text-shadow: 0 0.18rem 1.4rem rgba(0, 0, 0, 0.72);
-    }
-
-    .eyebrow {
-      color: rgba(255, 248, 222, 0.82);
-      font-family: var(--sans);
-      font-size: clamp(0.68rem, 1vw, 0.78rem);
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      max-width: 8.7ch;
-      margin: clamp(0.65rem, 1.8vw, 1.1rem) 0 1rem;
-      color: rgba(255, 246, 221, 0.96);
-      font-size: clamp(3rem, 5vw, 5.3rem);
-      font-weight: 600;
-      letter-spacing: 0;
-      line-height: 0.86;
-    }
-
-    .deck {
-      max-width: 27rem;
-      color: rgba(255, 250, 228, 0.92);
-      font-size: clamp(1rem, 1.45vw, 1.24rem);
-      line-height: 1.5;
-    }
-
-    .cloud-poem {
-      position: relative;
-      width: 100%;
-      margin-top: clamp(1rem, 2.4vw, 2rem);
-      padding: 0;
-      color: rgba(255, 249, 232, 0.96);
-      text-shadow:
-        0 0.08rem 0.18rem rgba(0, 0, 0, 0.58),
-        0 0.5rem 1.6rem rgba(0, 0, 0, 0.72);
-      isolation: isolate;
-    }
-
-    .cloud-poem::before {
-      content: none;
-    }
-
-    .cloud-poem::after {
-      content: none;
-    }
-
-    .poem-scroll {
-      position: relative;
-      padding: 0;
-    }
-
-    .poem-kicker {
-      margin-bottom: 0.9rem;
-      color: rgba(255, 216, 139, 0.9);
-      font-family: var(--sans);
-      font-size: clamp(0.68rem, 1vw, 0.76rem);
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    .poem-scroll h2 {
-      margin-bottom: 1rem;
-      color: rgba(255, 246, 221, 0.96);
-      font-size: clamp(1.9rem, 3.2vw, 3rem);
-      line-height: 0.94;
-    }
-
-    .poem-lines {
-      display: grid;
-      gap: 0.82rem;
-      max-width: 31rem;
-      font-size: clamp(1rem, 1.08vw, 1.12rem);
-      line-height: 1.38;
-    }
-
-    .return-row {
-      display: flex;
-      justify-content: center;
-      padding-top: 0.5rem;
-    }
-
-    .return-link {
-      min-height: 2.4rem;
-      padding: 0.58rem 0.85rem;
-      color: rgba(255, 250, 232, 0.92);
-      background: rgba(3, 19, 25, 0.36);
-      border: 1px solid rgba(255, 246, 220, 0.32);
-      border-radius: 999px;
-      text-align: center;
-      text-decoration: none;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-
-    .return-link:hover,
-    .return-link:focus-visible {
-      color: #fff8df;
-      background: rgba(102, 78, 45, 0.54);
-      border-color: rgba(255, 246, 220, 0.6);
-      outline: none;
-    }
-
-    @media (max-width: 880px) {
       .live-background video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
         object-position: center;
-        filter: saturate(1.02) contrast(1.04) brightness(0.7) blur(0.5px);
+        transform: scale(1.045);
+        filter: saturate(1.04) contrast(1.04) brightness(0.74) blur(0.7px);
+      }
+
+      .live-background::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at 36% 46%,
+            rgba(255, 224, 160, 0.12),
+            transparent 26rem
+          ),
+          linear-gradient(
+            90deg,
+            rgba(3, 12, 16, 0.88) 0%,
+            rgba(3, 12, 16, 0.72) 34%,
+            rgba(3, 12, 16, 0.16) 61%,
+            rgba(3, 12, 16, 0.28) 100%
+          ),
+          linear-gradient(180deg, rgba(5, 17, 22, 0.06), rgba(5, 17, 22, 0.76));
+        pointer-events: none;
       }
 
       .page {
-        padding: 0.85rem 0.95rem;
-      }
-
-      .top-line {
-        justify-content: flex-start;
-      }
-
-      .top-line p:last-child {
-        display: none;
-      }
-
-      .stage {
-        width: 100%;
-        min-height: auto;
-        padding: 1rem 0 1.4rem;
-      }
-
-      .title-block {
-        min-height: 36svh;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        padding-bottom: 1rem;
-      }
-
-      h1 {
-        max-width: 8.4ch;
-        font-size: clamp(2.85rem, 13vw, 4.15rem);
-      }
-
-      .deck {
-        max-width: 21rem;
-      }
-
-      .cloud-poem {
-        width: min(100%, 23.5rem);
-        margin: 0;
-      }
-
-      .poem-scroll h2 {
-        font-size: clamp(1.95rem, 10vw, 2.72rem);
-      }
-
-      .poem-lines {
-        font-size: clamp(0.94rem, 4vw, 1.02rem);
-        line-height: 1.48;
+        position: relative;
+        z-index: 2;
+        width: min(100%, 118rem);
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: clamp(1rem, 3.2vw, 3rem) clamp(0.85rem, 2.7vw, 2.7rem);
       }
 
       .top-line,
       .return-link {
-        font-size: 0.62rem;
-        letter-spacing: 0.12em;
+        font-family: var(--sans);
+        font-size: clamp(0.66rem, 1vw, 0.76rem);
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        text-shadow: 0 0.18rem 1rem rgba(0, 0, 0, 0.58);
       }
-    }
 
-    @media (prefers-reduced-motion: reduce) {
-      .live-background video {
-        display: none;
+      .top-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        color: rgba(255, 248, 222, 0.9);
       }
-    }
-  </style>
-  <link href="../../styles/typography.css" rel="stylesheet">
+
+      .stage {
+        width: clamp(22rem, 36vw, 38rem);
+        min-height: calc(100svh - clamp(6rem, 12vw, 10rem));
+        padding: clamp(1.4rem, 3.4vw, 3.2rem) 0;
+      }
+
+      .title-block {
+        max-width: clamp(18rem, 32vw, 26rem);
+        text-shadow: 0 0.18rem 1.4rem rgba(0, 0, 0, 0.72);
+      }
+
+      .eyebrow {
+        color: rgba(255, 248, 222, 0.82);
+        font-family: var(--sans);
+        font-size: clamp(0.68rem, 1vw, 0.78rem);
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 8.7ch;
+        margin: clamp(0.65rem, 1.8vw, 1.1rem) 0 1rem;
+        color: rgba(255, 246, 221, 0.96);
+        font-size: clamp(3rem, 5vw, 5.3rem);
+        font-weight: 600;
+        letter-spacing: 0;
+        line-height: 0.86;
+      }
+
+      .deck {
+        max-width: 27rem;
+        color: rgba(255, 250, 228, 0.92);
+        font-size: clamp(1rem, 1.45vw, 1.24rem);
+        line-height: 1.5;
+      }
+
+      .cloud-poem {
+        position: relative;
+        width: 100%;
+        margin-top: clamp(1rem, 2.4vw, 2rem);
+        padding: 0;
+        color: rgba(255, 249, 232, 0.96);
+        text-shadow:
+          0 0.08rem 0.18rem rgba(0, 0, 0, 0.58),
+          0 0.5rem 1.6rem rgba(0, 0, 0, 0.72);
+        isolation: isolate;
+      }
+
+      .cloud-poem::before {
+        content: none;
+      }
+
+      .cloud-poem::after {
+        content: none;
+      }
+
+      .poem-scroll {
+        position: relative;
+        padding: 0;
+      }
+
+      .poem-kicker {
+        margin-bottom: 0.9rem;
+        color: rgba(255, 216, 139, 0.9);
+        font-family: var(--sans);
+        font-size: clamp(0.68rem, 1vw, 0.76rem);
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .poem-scroll h2 {
+        margin-bottom: 1rem;
+        color: rgba(255, 246, 221, 0.96);
+        font-size: clamp(1.9rem, 3.2vw, 3rem);
+        line-height: 0.94;
+      }
+
+      .poem-lines {
+        display: grid;
+        gap: 0.82rem;
+        max-width: 31rem;
+        font-size: clamp(1rem, 1.08vw, 1.12rem);
+        line-height: 1.38;
+      }
+
+      .return-row {
+        display: flex;
+        justify-content: center;
+        padding-top: 0.5rem;
+      }
+
+      .return-link {
+        min-height: 2.4rem;
+        padding: 0.58rem 0.85rem;
+        color: rgba(255, 250, 232, 0.92);
+        background: rgba(3, 19, 25, 0.36);
+        border: 1px solid rgba(255, 246, 220, 0.32);
+        border-radius: 999px;
+        text-align: center;
+        text-decoration: none;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      .return-link:hover,
+      .return-link:focus-visible {
+        color: #fff8df;
+        background: rgba(102, 78, 45, 0.54);
+        border-color: rgba(255, 246, 220, 0.6);
+        outline: none;
+      }
+
+      @media (max-width: 880px) {
+        .live-background video {
+          object-position: center;
+          filter: saturate(1.02) contrast(1.04) brightness(0.7) blur(0.5px);
+        }
+
+        .page {
+          padding: 0.85rem 0.95rem;
+        }
+
+        .top-line {
+          justify-content: flex-start;
+        }
+
+        .top-line p:last-child {
+          display: none;
+        }
+
+        .stage {
+          width: 100%;
+          min-height: auto;
+          padding: 1rem 0 1.4rem;
+        }
+
+        .title-block {
+          min-height: 36svh;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          padding-bottom: 1rem;
+        }
+
+        h1 {
+          max-width: 8.4ch;
+          font-size: clamp(2.85rem, 13vw, 4.15rem);
+        }
+
+        .deck {
+          max-width: 21rem;
+        }
+
+        .cloud-poem {
+          width: min(100%, 23.5rem);
+          margin: 0;
+        }
+
+        .poem-scroll h2 {
+          font-size: clamp(1.95rem, 10vw, 2.72rem);
+        }
+
+        .poem-lines {
+          font-size: clamp(0.94rem, 4vw, 1.02rem);
+          line-height: 1.48;
+        }
+
+        .top-line,
+        .return-link {
+          font-size: 0.62rem;
+          letter-spacing: 0.12em;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .live-background video {
+          display: none;
+        }
+      }
+    </style>
+    <link href="../../styles/typography.css" rel="stylesheet" />
     <link href="../../styles/site-links.css" rel="stylesheet" />
-</head>
-<body>
+  </head>
+  <body>
     <div id="nav-placeholder"></div>
     <script src="../../scripts/nav.js"></script>
-  <a class="skip-link" href="#poem">Skip to poem</a>
+    <a class="skip-link" href="#poem">Skip to poem</a>
 
-  <div class="live-background" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="auto">
-      <source src="assets/girl-and-clouds-live.mp4" type="video/mp4">
-    </video>
-  </div>
-
-  <main class="page">
-    <header class="top-line">
-      <p>Journal Week 4</p>
-      <p>Live cloud poem</p>
-    </header>
-
-    <section class="stage" aria-labelledby="page-title">
-      <div class="title-block">
-        <p class="eyebrow">Brooke Chauntel Howard</p>
-        <h1 id="page-title">How I Grew My Cloud</h1>
-      </div>
-
-      <article class="cloud-poem" id="poem">
-        <div class="poem-scroll">
-          <h2>How I Grew My Cloud</h2>
-          <div class="poem-lines">
-            <p>I went to the swamp where the green things lean<br>and the mud goes glup and the frogs turn queen,<br>where the moss hangs low like an old man's beard<br>and the fog comes creeping, soft and weird.</p>
-            <p>I brought one pickle jar, shiny and wide,<br>with a speck of old pickle still stuck inside.</p>
-            <p>I tiptoed down by the cypress knees<br>and whispered, "Fog, won't you come with me, please?"</p>
-            <p>The fog said nothing. Fog never does.<br>It just sat there being a silvery fuzz.</p>
-            <p>So I scooped up a puff with a swoop and a spin<br>and snapped the lid shut with the swamp-smell in.</p>
-            <p>At home I placed it beside my bed<br>with a sock for a pillow and a thimble for bread.</p>
-            <p>I poked three holes in the lid up top<br>so it could breathe out a tiny plop.</p>
-            <p>I breathed on the glass till the jar turned white.<br>"That's condensation," I told it. "Good night."</p>
-            <p>Each morning I fed it a spoonful of dew,<br>a blink from the window, a hiccup or two,<br>and songs about love in my smallest voice:</p>
-            <p>"You may rain if you want. You may float if you choose."</p>
-            <p>I told it my secrets. The small and the true.</p>
-            <p>The cloud grew round as a biscuit bun.<br>It fogged up the jar and swallowed the sun.</p>
-            <p>"You're too big now," I said. "You need sky.<br>You need blue room and birds going by."</p>
-            <p>So I opened the jar at the top of the stair<br>and my cloud rolled out in its underwear.</p>
-            <p>It wobbled once. It sneezed out rain.<br>It kissed my cheek through the windowpane.</p>
-            <p>Then up it climbed with a fluff and a shroud,<br>my swamp-fog, love-song, pickle-jar cloud.</p>
-            <p>I tell it the things that are hard to say.<br>It rains for a minute.</p>
-            <p>Then floats away.</p>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <div class="return-row">
-      <a class="return-link" href="../../index.html#work">back to work</a>
+    <div class="live-background" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="auto">
+        <source src="assets/girl-and-clouds-live.mp4" type="video/mp4" />
+      </video>
     </div>
-  </main>
-</body>
+
+    <main class="page">
+      <header class="top-line">
+        <p>Journal Week 4</p>
+        <p>Live cloud poem</p>
+      </header>
+
+      <section class="stage" aria-labelledby="page-title">
+        <div class="title-block">
+          <p class="eyebrow">Brooke Chauntel Howard</p>
+          <h1 id="page-title">How I Grew My Cloud</h1>
+        </div>
+
+        <article class="cloud-poem" id="poem">
+          <div class="poem-scroll">
+            <h2>How I Grew My Cloud</h2>
+            <div class="poem-lines">
+              <p>
+                I went to the swamp where the green things lean<br />and the mud
+                goes glup and the frogs turn queen,<br />where the moss hangs
+                low like an old man's beard<br />and the fog comes creeping,
+                soft and weird.
+              </p>
+              <p>
+                I brought one pickle jar, shiny and wide,<br />with a speck of
+                old pickle still stuck inside.
+              </p>
+              <p>
+                I tiptoed down by the cypress knees<br />and whispered, "Fog,
+                won't you come with me, please?"
+              </p>
+              <p>
+                The fog said nothing. Fog never does.<br />It just sat there
+                being a silvery fuzz.
+              </p>
+              <p>
+                So I scooped up a puff with a swoop and a spin<br />and snapped
+                the lid shut with the swamp-smell in.
+              </p>
+              <p>
+                At home I placed it beside my bed<br />with a sock for a pillow
+                and a thimble for bread.
+              </p>
+              <p>
+                I poked three holes in the lid up top<br />so it could breathe
+                out a tiny plop.
+              </p>
+              <p>
+                I breathed on the glass till the jar turned white.<br />"That's
+                condensation," I told it. "Good night."
+              </p>
+              <p>
+                Each morning I fed it a spoonful of dew,<br />a blink from the
+                window, a hiccup or two,<br />and songs about love in my
+                smallest voice:
+              </p>
+              <p>"You may rain if you want. You may float if you choose."</p>
+              <p>I told it my secrets. The small and the true.</p>
+              <p>
+                The cloud grew round as a biscuit bun.<br />It fogged up the jar
+                and swallowed the sun.
+              </p>
+              <p>
+                "You're too big now," I said. "You need sky.<br />You need blue
+                room and birds going by."
+              </p>
+              <p>
+                So I opened the jar at the top of the stair<br />and my cloud
+                rolled out in its underwear.
+              </p>
+              <p>
+                It wobbled once. It sneezed out rain.<br />It kissed my cheek
+                through the windowpane.
+              </p>
+              <p>
+                Then up it climbed with a fluff and a shroud,<br />my swamp-fog,
+                love-song, pickle-jar cloud.
+              </p>
+              <p>
+                I tell it the things that are hard to say.<br />It rains for a
+                minute.
+              </p>
+              <p>Then floats away.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="return-row">
+        <a class="return-link" href="../../index.html#work">back to work</a>
+      </div>
+    </main>
+  </body>
 </html>
